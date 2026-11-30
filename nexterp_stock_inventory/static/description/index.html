@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -127,6 +130,20 @@ graph views.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Inventory as a document</strong> — each physical count is a <code>l10n.ro.stock.inventory</code> record with an accounting date, scoped to selected locations and products.</li>
+<li><strong>Auto-generated count sheet</strong> — <em>Generate Inventory Lines</em> pulls current stock quants so counters start from real on-hand quantities and values.</li>
+<li><strong>Quantity &amp; value tracking</strong> — each line shows on-hand quantity, counted quantity, difference, unit cost and monetary values (<code>inventory_diff_value</code>).</li>
+<li><strong>Date-accurate bookings</strong> — validation posts stock and accounting adjustments on the chosen <code>accounting_date</code>, not today.</li>
+<li><strong>Locked once validated</strong> — a <em>Done</em> inventory and all its lines are frozen; draft inventories delete cleanly with their lines.</li>
+<li><strong>External adjustments captured</strong> — quant-level changes made elsewhere are wrapped in an inventory document via <code>action_apply_inventory</code>.</li>
+<li><strong>Lot/serial compliance</strong> — goods tracked by lot cannot be counted without specifying <code>product_lot_id</code>; the constraint is enforced on save.</li>
+<li><strong>History report</strong> — <em>Inventory &gt; Reporting &gt; Inventory Stock Line Adjustments History</em> offers list, pivot and graph views over all adjustment lines.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

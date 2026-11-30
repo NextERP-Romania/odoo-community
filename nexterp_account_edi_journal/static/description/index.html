@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -125,6 +128,18 @@ without the e-Factura upload.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Per-journal e-Factura control</strong> — a single <code>l10n_ro_edi_send_enabled</code> toggle on each journal decides whether its invoices are uploaded to SPV (ANAF e-Factura).</li>
+<li><strong>Opt-in by default</strong> — after installation the flag is off on every journal; nothing is sent until you explicitly enable it.</li>
+<li><strong>Targeted scope</strong> — the option appears only on sales journals and on purchase journals marked <em>Self Billing</em>, the only ones that legally issue e-Factura documents.</li>
+<li><strong>Non-disruptive</strong> — invoices in journals without the flag are still emailed or printed normally; previously sent documents are unaffected.</li>
+<li><strong>Instant reconfiguration</strong> — toggle the flag at any time; the change applies to the next batch of invoices sent from that journal.</li>
+<li><strong>Builds on <code>l10n_ro_edi</code></strong> — works within the standard Romanian EDI stack (certificate, ANAF OAuth, SPV submission) with no extra infrastructure.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

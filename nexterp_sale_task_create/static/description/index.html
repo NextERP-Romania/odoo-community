@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -130,6 +133,19 @@ access to Project.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Per-company default</strong> — set <code>Auto Create Sale Tasks</code> once in <em>Sales → Configuration → Settings</em> and every new order inherits it.</li>
+<li><strong>Per-order override</strong> — salespeople can toggle <code>sale_create_taks_auto</code> on individual quotations without touching the company setting.</li>
+<li><strong>Generate Tasks on demand</strong> — a dedicated button on the confirmed order triggers <code>action_generate_tasks</code>, creating only the tasks that are still missing.</li>
+<li><strong>Idempotent task creation</strong> — clicking <em>Generate Tasks</em> multiple times is safe; already-created tasks are skipped, so the button works after adding new lines.</li>
+<li><strong>Mixed orders supported</strong> — goods lines are ignored; only service lines configured to create tasks are processed.</li>
+<li><strong>Light access model</strong> — salespeople can generate tasks for their own orders without needing full Project access.</li>
+<li><strong>Built on <code>sale_project</code></strong> — extends standard Odoo timesheet/project task generation (<code>_timesheet_service_generation</code>) with no extra dependencies.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -129,6 +132,19 @@ the standard behaviour.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Automatic daily statements</strong> — every bank line created without a statement is placed automatically in a statement for its journal and date; no manual opening required.</li>
+<li><strong>One statement per journal per day</strong> — lines sharing the same journal and banking day are grouped together under a single <code>account.bank.statement</code> record flagged with <code>l10n_ro_auto_statement</code>.</li>
+<li><strong>Running balance maintained automatically</strong> — the ending balance of a module-created statement updates as new lines join it.</li>
+<li><strong>User statements respected</strong> — a complete statement entered manually is never extended or overwritten; only incomplete statements of the same day are filled in.</li>
+<li><strong>Source-agnostic</strong> — works with bank file imports, online bank feeds, and any integration that creates <code>account.bank.statement.line</code> records.</li>
+<li><strong>Romanian companies only</strong> — behaviour is scoped to companies whose country is Romania; other companies in the same database are unaffected.</li>
+<li><strong>Zero configuration</strong> — no settings to toggle; just ensure the company country is set to Romania and bank journals exist.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

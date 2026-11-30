@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -126,6 +129,18 @@ invoiced.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Kit components on the sales order</strong> — customer sees one kit line; a <em>Kit Order Lines</em> tab breaks it down into individual components with their own quantities, prices and taxes.</li>
+<li><strong>Automatic component generation</strong> — adding a kit product to a quotation instantly populates its component lines; changing or removing the kit line keeps components in sync.</li>
+<li><strong>Pricelist-aware pricing</strong> — each component is priced using the order's pricelist, customer, currency and fiscal position.</li>
+<li><strong>Live kit price recalculation</strong> — editing a component's quantity, price or discount updates the kit's unit price on the order line in real time.</li>
+<li><strong>Frozen detail lines after confirmation</strong> — once the order is confirmed or the kit line is invoiced, component lines are locked to prevent retroactive changes to already-billed kits.</li>
+<li><strong>Tax inheritance</strong> — taxes set on the kit product are copied to all its component lines automatically.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

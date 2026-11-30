@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -146,6 +149,22 @@ ANAF processes it.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Correct VAT-excluded values</strong> — price source (cost, purchase order, sale order or list price) configurable per company or per transfer; automatic mode picks the right source by operation type.</li>
+<li><strong>Full notification lifecycle</strong> — Delete, Confirm transport (confirmed / partially confirmed / refused) and Modify vehicle actions sent directly from the transfer, each waiting for ANAF's answer before it counts.</li>
+<li><strong>Protected transfers</strong> — a transfer with a live UIT at ANAF cannot be cancelled or deleted until a deletion (DEL) is accepted by ANAF.</li>
+<li><strong>Multiple transport documents</strong> per notification: CMR, invoice, delivery note or other (type <code>l10n.ro.edi.stock.document.line</code>), plus previous-notification references for operations 60/70.</li>
+<li><strong>Post-outage declaration</strong> flag (OUG 41/2022 art. 8 par. 1³) for notifications sent after an ANAF system outage.</li>
+<li><strong>Notifications list sync</strong> — query ANAF's LIST service manually (<em>Inventory → eTransport → Notifications list</em>) or automatically every six hours via cron, reconciling results with transfers in the chatter.</li>
+<li><strong>Transporter lookup</strong> — query ANAF for notifications in which the company acts as carrier, with vehicle numbers and routes (<em>Inventory → eTransport → Transporters</em>).</li>
+<li><strong>Addresses and weights computed correctly</strong> — street and number split as ANAF expects; gross weight never below net weight; NC8/HS tariff codes validated to 4, 6 or 8 digits.</li>
+<li><strong>Scheduled actions</strong> for automatic status fetch and LIST reconciliation, configurable in Settings.</li>
+<li><strong>Compliant with ANAF eTransport v2.0.2</strong>, extending the standard <code>l10n_ro_edi_stock</code> localization without replacing it.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

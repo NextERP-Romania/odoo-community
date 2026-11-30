@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -126,6 +129,18 @@ or miscellaneous journal without extra rules.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Journal as a matching criterion</strong> — pin any analytic distribution model to a specific <code>account.journal</code> so it applies only to lines posted in that journal.</li>
+<li><strong>Backward-compatible</strong> — models without a journal continue to apply to every journal, exactly as before.</li>
+<li><strong>Minimal footprint</strong> — adds a single <code>journal_id</code> field on <code>account.analytic.distribution.model</code>; no new menus or reports.</li>
+<li><strong>Split costs by channel</strong> — maintain separate analytic rules for sales, purchases, bank or miscellaneous journals without duplicating partner or account conditions.</li>
+<li><strong>List and form view updated</strong> — the <code>Journal</code> column appears in the distribution models list for easy grouping, filtering and bulk review.</li>
+<li><strong>Pure accounting extension</strong> — depends only on the standard <code>account</code> module; no extra apps required.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

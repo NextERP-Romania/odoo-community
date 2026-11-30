@@ -32,6 +32,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -126,6 +129,18 @@ account at the same price.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Purchase-price valuation</strong> — subcontracted finished goods enter stock at the purchase order line price, not the sum of sent components.</li>
+<li><strong>Fully automatic</strong> — <code>stock.move._action_done</code> captures the value at receipt validation; no manual revaluation step needed.</li>
+<li><strong>Vendor-bill consistency</strong> — the received-not-invoiced account clears at the same price as the bill, eliminating valuation mismatches.</li>
+<li><strong>Romanian stock accounting</strong> — built on <code>l10n_ro_stock_account</code> perpetual (automated) inventory valuation.</li>
+<li><strong>Standard subcontracting flow</strong> — works with Odoo's native <code>mrp_subcontracting_purchase</code> BoM type; no new menus or access groups.</li>
+<li><strong>Quantity-scaled pricing</strong> — partial receipts are valued proportionally to the purchase line unit price.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

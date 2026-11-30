@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -135,6 +138,20 @@ ANAF does not refuse the invoice for oversized text.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Hands-off automatic sending</strong> — posted invoices for Romanian customers are sent to ANAF automatically once the configurable waiting period (<code>l10n_ro_edi_residence</code>) has passed.</li>
+<li><strong>Hourly status follow-up</strong> — the <em>Romania - Fetch Invoices status from ANAF</em> cron pulls ANAF answers back and updates each invoice without manual intervention.</li>
+<li><strong>SPV bill import</strong> — supplier e-Factura messages received in the SPV are downloaded and created as draft vendor bills, deduplicated automatically.</li>
+<li><strong>Bulk send from the list</strong> — select multiple customer invoices or credit notes and click <strong>Send to ANAF</strong> directly from the list view.</li>
+<li><strong>Error notifications</strong> — users listed in <code>l10n_ro_edi_error_notify_users</code> receive alerts whenever a sending fails, so nothing slips through unnoticed.</li>
+<li><strong>Safe corrections</strong> — invoices sent to or validated in the SPV are locked against reset-to-draft and cancellation; corrections must go through a credit note.</li>
+<li><strong>Clean UBL XML</strong> — oversized line names, descriptions and notes are trimmed in <code>_ubl_add_line_item_name_description_nodes</code> so ANAF never rejects an invoice for text length.</li>
+<li><strong>Extends <code>l10n_ro_edi</code></strong> — builds on Odoo's standard Romanian EDI localization without replacing it, inheriting all existing SPV credentials and UBL-RO mapping.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

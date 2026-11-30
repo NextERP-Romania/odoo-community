@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -126,6 +129,18 @@ layouts.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>VAT column per line</strong> — adds a tax-amount column to the printed invoice, including subtotals for sections (<code>get_section_tax_amount</code>).</li>
+<li><strong>Total column per line</strong> — adds an amount-including-taxes column so customers see the gross total for each line.</li>
+<li><strong>Storno credit notes</strong> — <code>print_show_refunds</code> prints credit note quantities, amounts, taxes and totals as negative values without altering Odoo's internal <code>tax_totals</code>.</li>
+<li><strong>Per-UoM print precision</strong> — <code>report_precision</code> on <code>uom.uom</code> controls how many decimals the printed quantity shows (e.g. 3 for kg, 0 for pieces).</li>
+<li><strong>Per-company settings</strong> — all three flags (<code>print_show_refunds</code>, <code>print_invoice_tax_value</code>, <code>print_invoice_total_value</code>) are stored on <code>res.company</code> and configured via <strong>Invoicing → Configuration → Settings</strong>.</li>
+<li><strong>Works with both invoice layouts</strong> — detailed and grouped invoice report templates both honour the new columns.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

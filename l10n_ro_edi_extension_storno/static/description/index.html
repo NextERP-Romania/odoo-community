@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -131,6 +134,19 @@ exactly as they are; only the document sent to ANAF and its PDF change.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Storno credit notes for ANAF e-Factura</strong> — sends customer credit notes as Invoice 380 with negative amounts instead of a standard credit note with positive amounts.</li>
+<li><strong>Per-company opt-in</strong> — controlled by <code>l10n_ro_credit_note_einvoice</code> on <code>res.company</code>; other companies continue sending regular credit notes.</li>
+<li><strong>Negative amounts throughout</strong> — quantities, discounts, charges, VAT totals and grand total are negated; unit price stays positive per ANAF rules.</li>
+<li><strong>Bilateral reference</strong> — the storno document carries the original invoice number and date so ANAF and the customer can match the two documents.</li>
+<li><strong>Matching PDF</strong> — printed report is titled <em>Storno Invoice</em>, displays a <em>Storno of invoice … dated …</em> reference line and negative quantities/amounts.</li>
+<li><strong>Accounting untouched</strong> — journal entries and the credit note record remain unchanged; only the XML sent to ANAF e-Factura and its PDF are affected.</li>
+<li><strong>Extends <code>l10n_ro_edi_extension</code></strong> — plugs cleanly into the existing Romanian e-invoicing stack with no changes to base UBL-RO logic outside the storno path.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

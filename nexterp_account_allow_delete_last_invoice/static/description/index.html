@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -127,6 +130,18 @@ entries numbered by a journal sequence.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Sequence-gap prevention</strong> — deleting the last invoice in a journal releases its number so the next invoice reuses it, keeping the sequence continuous.</li>
+<li><strong>Per-company opt-in</strong> — <code>account_allow_delete_last_invoice</code> flag on <code>res.company</code>; off by default so existing companies are unaffected.</li>
+<li><strong>Scoped to the last invoice only</strong> — earlier invoices in the same journal retain standard Odoo deletion protection.</li>
+<li><strong>Covers all journal entry types</strong> — customer invoices, vendor bills, credit notes, and any journal entries numbered by a journal sequence.</li>
+<li><strong>Single settings toggle</strong> — enabled via <strong>Invoicing → Configuration → Settings</strong> with no additional setup required.</li>
+<li><strong>Multi-company aware</strong> — each company in a database controls the option independently.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

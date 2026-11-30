@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -127,6 +130,18 @@ creation.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Gap-free transfer numbering</strong> — transfers receive their final sequence number only when validated, so cancelled or deleted drafts never leave holes in receipts or delivery notes.</li>
+<li><strong>Draft placeholder name</strong> — newly created transfers get a temporary name from a dedicated <em>Draft</em> sequence (e.g. <code>Draft-00012</code>) so they are always identifiable before validation.</li>
+<li><strong>Final number on validation</strong> — <code>_action_done</code> assigns the next number from the operation type's own sequence, preserving chronological order of completed transfers.</li>
+<li><strong>Per-company opt-in</strong> — <code>stock_assign_number_in_process</code> on <code>res.company</code> lets each company choose independently; companies that leave it off keep the standard on-creation numbering.</li>
+<li><strong>Configurable draft sequence</strong> — the built-in <code>Draft Picking Sequence</code> (prefix <em>Draft-</em>) can be replaced with any <code>ir.sequence</code> via <em>Inventory → Configuration → Settings</em>.</li>
+<li><strong>Zero impact on existing workflows</strong> — transfers flow through availability checks and quantity entry exactly as before; only the numbering moment changes.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

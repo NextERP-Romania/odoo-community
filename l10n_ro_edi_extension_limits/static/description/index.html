@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -127,6 +130,18 @@ the ANAF validator measures them, diacritics included.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Automatic field shortening</strong> — partner names, addresses, references, payment details, discount/charge reasons, VAT exemption reasons and product descriptions are truncated to the exact lengths ANAF accepts.</li>
+<li><strong>Notes split, never cut</strong> — long invoice and line notes are split into multiple note elements so no text is lost in the e-Factura XML.</li>
+<li><strong>ANAF-compatible character counting</strong> — lengths measured in characters (diacritics included), matching the ANAF validator's own rules.</li>
+<li><strong>Zero configuration</strong> — activates automatically alongside <code>l10n_ro_edi_extension</code>; no settings to touch.</li>
+<li><strong>Transparent to users</strong> — the invoice in Odoo and its PDF remain unchanged; only the outbound UBL-RO XML is adjusted.</li>
+<li><strong>Extends <code>account.edi.xml.ubl_ro</code></strong> — implemented as a clean inherit so it integrates with the standard Romanian e-invoicing stack.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

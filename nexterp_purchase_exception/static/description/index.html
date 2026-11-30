@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -121,6 +124,18 @@ so you know what to correct before confirming.</p>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Line-level exception visibility</strong> — exception rules from <code>purchase_exception</code> are evaluated per order line, not just per order header.</li>
+<li><strong>Red highlight on offending lines</strong> — lines that break a rule are shown in red directly on the <em>Products</em> tab of the purchase order form.</li>
+<li><strong>Auto-clears on correction</strong> — once the line no longer triggers a rule, the highlight disappears automatically.</li>
+<li><strong><code>exceptions_summary</code> tooltip</strong> — an HTML summary (<code>exceptions_summary</code>) is computed on each <code>purchase.order.line</code> so users can see exactly which rules fired.</li>
+<li><strong>Danger flag</strong> — <code>is_exception_danger</code> boolean lets you filter or report on lines with active blocking exceptions.</li>
+<li><strong>Zero extra configuration</strong> — simply define your rules in <strong>Purchase → Configuration → Purchase Exception Rules</strong> and the line-level checks work immediately.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

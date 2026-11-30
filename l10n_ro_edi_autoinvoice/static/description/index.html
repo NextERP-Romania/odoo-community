@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -137,6 +140,20 @@ can only be posted in a customer self-invoicing journal.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Automatic intake of customer self-invoices (autofacturi)</strong> — self-invoices your customers upload to the SPV in your company's name are pulled in as customer invoices, not vendor bills.</li>
+<li><strong>Reliable self-invoice recognition</strong> — a document is treated as a self-invoice only when your company is the supplier <em>and</em> the document is marked self-billed; your own outgoing invoices are never confused for one.</li>
+<li><strong>Customer numbering preserved</strong> — when a dedicated self-invoicing journal exists for the customer (<code>l10n_ro_sequence_type</code> = <em>Customer Auto Invoicing</em>), the invoice keeps the customer's original number and is posted automatically.</li>
+<li><strong>Duplicate-safe synchronisation</strong> — once taken in, the invoice is flagged as validated in the SPV so neither the scheduled download nor the <strong>Messages SPV</strong> list creates it a second time.</li>
+<li><strong>Outgoing self-invoices supported</strong> — vendor bills and refunds on a <em>Supplier Auto Invoicing</em> journal are uploaded to ANAF as self-invoices with the correct CIUS-RO credit-note type code.</li>
+<li><strong>Protected drafts</strong> — a self-invoice stranded in draft (no matching journal) cannot be deleted and can only be confirmed in a Customer Auto Invoicing journal.</li>
+<li><strong>Per-company opt-in</strong> — controlled by <code>l10n_ro_create_customer_autoinvoice</code> on <code>res.company</code>, toggled from <strong>Invoicing → Configuration → Settings</strong>.</li>
+<li><strong>Both sync paths covered</strong> — works with the scheduled e-Factura download and the <strong>Invoicing → SPV → Messages SPV</strong> manual list.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

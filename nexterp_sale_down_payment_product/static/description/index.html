@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -128,6 +131,18 @@ of the down payment line is taken from the product.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Configurable down payment product per company</strong> — set <code>l10n_ro_sale_down_payment_product_id</code> once in Settings and every new down payment line carries that product automatically.</li>
+<li><strong>Works on both sale order and invoice lines</strong> — the product appears on the down payment line of the sales order and on the resulting draft invoice without changing the usual <em>Create Invoice</em> flow.</li>
+<li><strong>Improves reportability</strong> — down payment lines are no longer product-less, making them easier to filter, group and audit in reports.</li>
+<li><strong>Fallback income account from product</strong> — when no company-level <em>Down Payment Account</em> is set, the income account is taken from the chosen product's configuration.</li>
+<li><strong>Multi-company ready</strong> — configured separately per company via <code>res.company.l10n_ro_sale_down_payment_product_id</code>, so each entity can use its own product.</li>
+<li><strong>Zero workflow change</strong> — line description stays the standard <em>Down Payment</em> text; users notice no difference in their daily flow.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

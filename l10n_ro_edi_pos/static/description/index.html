@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -130,6 +133,18 @@ is a draft not yet sent to the SPV.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Correct e-Factura type code 751</strong> — invoices issued for a sale already on a fiscal receipt are automatically sent to ANAF with type code 751, not as regular invoices.</li>
+<li><strong>Fiscal receipt number on the POS order</strong> — the <code>l10n_ro_fiscal_receipt_number</code> field is written by the fiscal register driver directly on the point of sale order.</li>
+<li><strong>Automatic carry-over to the invoice</strong> — creating an invoice from a POS order copies the receipt number to <code>account.move</code> with no manual step.</li>
+<li><strong>Back-office entry supported</strong> — the receipt number can be typed by hand on any draft invoice issued later for a receipt printed elsewhere.</li>
+<li><strong>Locked once sent to SPV</strong> — the number (and therefore the type code) cannot be changed after the invoice leaves draft and is submitted to e-Factura.</li>
+<li><strong>Zero configuration</strong> — no settings to adjust; a POS without a fiscal register simply sends regular invoices as before.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

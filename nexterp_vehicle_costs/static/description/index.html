@@ -31,6 +31,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -133,6 +136,20 @@ service type.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Automatic cost booking from vendor bills</strong> — adding a <em>Vehicle Service Type</em> to a bill line posts the cost directly on the vehicle when the bill is confirmed.</li>
+<li><strong>Stock-to-vehicle cost booking</strong> — goods issued to a consumption location for a vehicle (<code>stock.move.vehicle_id</code>) become a fleet cost on transfer validation.</li>
+<li><strong>Immutable stock-sourced costs</strong> — costs booked from a validated stock move (<code>nexterp.fleet.cost.stock.mixin</code>) cannot be edited or deleted by hand; returns book a correcting negative cost automatically.</li>
+<li><strong>Romanian non-deductible VAT support</strong> — per-vehicle <code>not_deductible</code> flag, <code>l10n_ro_nondeductible_percent</code> selection and a linked <code>tax_non_deductible</code> applied to consumed goods.</li>
+<li><strong>Vehicle owner tracking</strong> — <code>owner_id</code> on <code>fleet.vehicle</code> propagates to every service and contract cost record.</li>
+<li><strong>Service type categories</strong> — <em>Combustibil</em> (fuel), <em>Parts</em>, <em>Service</em> and <em>Contract</em> categories on <code>fleet.service.type</code>, with a ready-made <em>Realimentare</em> refuelling type.</li>
+<li><strong>Costs Log report</strong> — pivot and list views at <em>Fleet → Reporting → Costs Log</em>, filterable by vehicle, service type and date.</li>
+<li><strong>Contract auto-generation from invoices</strong> — products with <code>vehicle_contract = True</code> trigger vehicle contract creation on supplier invoice posting.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>

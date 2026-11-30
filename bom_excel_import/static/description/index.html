@@ -47,6 +47,9 @@
       <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
       <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
     </li>
     <li class="nav-item mx-1 mb-2" role="presentation">
@@ -144,6 +147,19 @@ skipped or rejected.</li>
 
     </div>
 
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Excel-driven BOM import</strong> — load bills of materials, operations, work centers and components from a single spreadsheet via <em>Manufacturing → Products → BOM Excel Import</em>.</li>
+<li><strong>One row, all master data</strong> — produced product, operation, quantity, UOM, component, work center and subcontractors captured in eight columns.</li>
+<li><strong>Missing records created on the fly</strong> — unknown products, work centers and components are created automatically during import.</li>
+<li><strong>Subcontracting aware</strong> — a column flag marks a BOM as subcontracted and lists partner subcontractors by name.</li>
+<li><strong>Duplicate-safe</strong> — existing BOMs and component lines are detected and skipped; no double entries.</li>
+<li><strong>Two-step guided wizard</strong> — separate <em>Import Operations</em> and <em>Import BOMs</em> steps keep the process transparent and recoverable.</li>
+<li><strong>Detailed import log</strong> — counters and a row-by-row log of everything created, skipped or rejected for easy troubleshooting.</li>
+</ul>
+
+    </div>
 
     <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>
