@@ -23,6 +23,12 @@ class RetailPriceChange(models.Model):
         help="Manager of the zone of the shop: the approver of the document "
         "when an approval rule guards its posting.",
     )
+    l10n_ro_number_at_post = fields.Boolean(
+        readonly=True,
+        copy=False,
+        help="The document takes its number from the series when it is "
+        "posted, not when it is created.",
+    )
     l10n_ro_picking_id = fields.Many2one(
         "stock.picking",
         string="Triggering Receipt",
@@ -32,6 +38,44 @@ class RetailPriceChange(models.Model):
         help="Supplier receipt whose cost required this price increase to keep "
         "the minimum markup.",
     )
+
+    @api.model
+    def _l10n_ro_gapless_sequences(self):
+        """Price change documents are legal documents: their series has no
+        gaps. A standard sequence hands out numbers outside the transaction,
+        so a validation rolled back after posting would lose one for good."""
+        self.env["ir.sequence"].sudo().search(
+            [
+                ("code", "=", "l10n.ro.retail.price.change"),
+                ("implementation", "!=", "no_gap"),
+            ]
+        ).implementation = "no_gap"
+
+    def _post_one(self):
+        res = super()._post_one()
+        if not self.env.context.get("l10n_ro_defer_number"):
+            self._l10n_ro_take_number()
+        return res
+
+    def _l10n_ro_take_number(self):
+        """Number the posted documents raised without one.
+
+        Called once every document of a receipt is posted, so a refusal on
+        one of them does not leave the others holding a number from a
+        transaction about to be rolled back.
+        """
+        for doc in self.filtered(
+            lambda d: d.l10n_ro_number_at_post and d.state == "done"
+        ):
+            doc.write(
+                {
+                    "name": self.env["ir.sequence"]
+                    .with_company(doc.company_id)
+                    .next_by_code("l10n.ro.retail.price.change")
+                    or doc.name,
+                    "l10n_ro_number_at_post": False,
+                }
+            )
 
     @api.model
     def _l10n_ro_zone_lines(self, warehouse, products, prices, receiving):
@@ -131,6 +175,11 @@ class RetailPriceChange(models.Model):
                         "pricelist_id": zone.pricelist_id.id
                         or warehouse.l10n_ro_retail_pricelist_id.id,
                         "l10n_ro_picking_id": picking.id,
+                        # Numbered when posted, not when raised: a draft
+                        # raised by a refused validation is rolled back with
+                        # it, and must not take a number of the series.
+                        "name": self.env._("Draft"),
+                        "l10n_ro_number_at_post": True,
                         "line_ids": [(0, 0, vals) for vals in lines.values()],
                         "notes": self.env._(
                             "<p>Minimum markup of zone %(zone)s for receipt "
@@ -140,6 +189,7 @@ class RetailPriceChange(models.Model):
                         ),
                     }
                 )
+                doc.name = self.env._("Draft #%s", doc.id)
             documents |= doc
         return documents
 

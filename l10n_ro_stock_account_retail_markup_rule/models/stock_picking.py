@@ -117,10 +117,28 @@ class StockPicking(models.Model):
             docs = docs.sorted(lambda d, w=warehouse: d.warehouse_id != w)
             try:
                 for doc in docs:
-                    doc.with_env(self.env(su=False)).action_post()
+                    doc.with_env(
+                        self.env(
+                            su=False,
+                            context=dict(self.env.context, l10n_ro_defer_number=True),
+                        )
+                    ).action_post()
             except UserError as error:
-                self._l10n_ro_keep_documents(picking, zone, warehouse, prices)
-                raise error
+                kept = self._l10n_ro_keep_documents(picking, zone, warehouse, prices)
+                if not kept:
+                    raise
+                raise UserError(
+                    self.env._(
+                        "Receipt %(picking)s raises the shelf prices of zone "
+                        "%(zone)s. The price change documents below were "
+                        "saved and must be posted first:\n\n%(documents)s\n\n"
+                        "Validate the receipt again once they may be posted.",
+                        picking=picking.display_name,
+                        zone=zone.display_name,
+                        documents="\n\n".join(kept),
+                    )
+                ) from error
+            docs._l10n_ro_take_number()
 
     def _l10n_ro_keep_documents(self, picking, zone, warehouse, prices):
         """Save the documents of a refused validation in their own transaction.
@@ -131,16 +149,26 @@ class StockPicking(models.Model):
         committed, and posted once more there: a guard then opens its request
         for good. The next validation of the receipt finds them and posts
         them, once approved. Under tests the transaction of the test is kept.
+
+        The drafts are not numbered (see ``l10n_ro_number_at_post``), so the
+        ones lost with the refused transaction consume nothing of the series.
+
+        :returns: one line per saved document - its name, its shop and why it
+            could not be posted (the approval it waits for) - to tell the user
+            about the documents that do exist, not the rolled back ones
         """
         if odoo_module.current_test:
-            return
-        if not self.env["stock.picking"].browse(picking.id).exists():
-            return
+            return []
         with self.env.registry.cursor() as cr:
-            env = self.env(cr=cr, su=False)
+            # A trial post here is rolled back: it must not take a number.
+            env = self.env(
+                cr=cr,
+                su=False,
+                context=dict(self.env.context, l10n_ro_defer_number=True),
+            )
             if not env["stock.picking"].browse(picking.id).exists():
                 # Created in the refused transaction: nothing to attach to.
-                return
+                return []
             docs = (
                 env["l10n.ro.retail.price.change"]
                 .sudo()
@@ -156,13 +184,24 @@ class StockPicking(models.Model):
             # Every document is tried, so a guard opens all its requests at
             # once; whatever posts here is undone, posting belongs to the
             # validation of the receipt.
+            kept = []
             for doc in docs.sorted(lambda d, w=warehouse: d.warehouse_id != w):
+                reason = ""
                 try:
                     with cr.savepoint():
                         doc.action_post()
-                except UserError:
-                    continue
+                except UserError as error:
+                    reason = str(error)
+                kept.append(
+                    self.env._(
+                        "- %(document)s (%(shop)s)%(reason)s",
+                        document=doc.name,
+                        shop=doc.warehouse_id.name,
+                        reason=f"\n{reason}" if reason else "",
+                    )
+                )
             cr.rollback()
+            return kept
 
 
 class StockMove(models.Model):
