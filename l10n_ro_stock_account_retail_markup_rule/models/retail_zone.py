@@ -3,7 +3,6 @@
 # (https://www.odoo.com/documentation/user/19.0/legal/licenses/licenses.html#).
 
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
 
 
 class RetailZone(models.Model):
@@ -32,11 +31,9 @@ class RetailZone(models.Model):
         help="Posts (or approves) the price change documents raised for the "
         "shops of the zone.",
     )
-    state_ids = fields.Many2many(
+    state_ids = fields.One2many(
         "res.country.state",
-        "l10n_ro_retail_zone_state_rel",
-        "zone_id",
-        "state_id",
+        "l10n_ro_retail_zone_id",
         string="Counties",
         domain="[('country_id.code', '=', 'RO')]",
         help="Counties covered by the zone: the retail warehouses whose "
@@ -101,26 +98,6 @@ class RetailZone(models.Model):
         )
         for zone in self:
             zone.price_change_count = groups.get(zone, 0)
-
-    @api.constrains("state_ids", "company_id", "active")
-    def _check_unique_county(self):
-        for zone in self.filtered("active"):
-            others = self.search(
-                [
-                    ("id", "!=", zone.id),
-                    ("company_id", "=", zone.company_id.id),
-                    ("state_ids", "in", zone.state_ids.ids),
-                ]
-            )
-            if others:
-                shared = zone.state_ids & others.state_ids
-                raise ValidationError(
-                    self.env._(
-                        "County %(county)s already belongs to zone %(zone)s.",
-                        county=", ".join(shared.mapped("name")),
-                        zone=", ".join(others.mapped("name")),
-                    )
-                )
 
     def action_view_price_changes(self):
         self.ensure_one()

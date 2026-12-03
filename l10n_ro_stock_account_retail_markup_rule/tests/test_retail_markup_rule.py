@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later
 # (https://www.odoo.com/documentation/user/19.0/legal/licenses/licenses.html#).
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import UserError
 from odoo.tests import new_test_user, tagged
 
 from odoo.addons.l10n_ro_stock_account_retail.tests.common import (
@@ -110,10 +110,13 @@ class TestRetailMarkupRule(TestRetailCommon):
         self.assertFalse(self.warehouse_mag1.l10n_ro_retail_zone_id)
         self.zone.state_ids = [(4, self.state_cj.id)]
         self.assertEqual(self.warehouse_mag1.l10n_ro_retail_zone_id, self.zone)
-        with self.assertRaises(ValidationError):
-            self.env["l10n.ro.retail.zone"].create(
-                {"name": "Zona Nord", "state_ids": [(6, 0, self.state_cj.ids)]}
-            )
+        # A county belongs to one zone: giving it to another zone moves it.
+        north = self.env["l10n.ro.retail.zone"].create(
+            {"name": "Zona Nord", "state_ids": [(4, self.state_cj.id)]}
+        )
+        self.assertEqual(self.state_cj.l10n_ro_retail_zone_id, north)
+        self.assertNotIn(self.state_cj, self.zone.state_ids)
+        self.assertEqual(self.warehouse_mag1.l10n_ro_retail_zone_id, north)
 
     def test_precedence(self):
         """Most restrictive rule wins; ties: product, category, supplier,

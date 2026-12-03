@@ -8,10 +8,9 @@ from odoo import fields, models
 class ResCountryState(models.Model):
     _inherit = "res.country.state"
 
-    l10n_ro_retail_zone_ids = fields.Many2many(
+    l10n_ro_retail_zone_id = fields.Many2one(
         "l10n.ro.retail.zone",
-        "l10n_ro_retail_zone_state_rel",
-        "state_id",
-        "zone_id",
-        string="Retail Zones",
+        string="Retail Zone",
+        index="btree_not_null",
+        ondelete="set null",
     )

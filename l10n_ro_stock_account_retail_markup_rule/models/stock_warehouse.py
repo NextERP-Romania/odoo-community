@@ -23,14 +23,14 @@ class StockWarehouse(models.Model):
         "l10n_ro_retail",
         "company_id",
         "partner_id.state_id",
-        "partner_id.state_id.l10n_ro_retail_zone_ids",
+        "partner_id.state_id.l10n_ro_retail_zone_id",
     )
     def _compute_l10n_ro_retail_zone_id(self):
         for warehouse in self:
             state = warehouse.partner_id.state_id
-            zones = state.l10n_ro_retail_zone_ids.filtered(
-                lambda z, w=warehouse: z.company_id == w.company_id
-            )
+            zone = state.l10n_ro_retail_zone_id
             warehouse.l10n_ro_retail_zone_id = (
-                zones[:1] if warehouse.l10n_ro_retail else False
+                zone
+                if warehouse.l10n_ro_retail and zone.company_id == warehouse.company_id
+                else False
             )
