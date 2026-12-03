@@ -4,7 +4,7 @@
 
 {
     "name": "Romania - Retail Minimum Markup Rules",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "Localization",
     "countries": ["ro"],
     "summary": "Romania - Minimum markup rules per zone, supplier, category "
@@ -26,6 +26,7 @@
         "views/stock_picking_view.xml",
         "views/menus.xml",
     ],
+    "post_init_hook": "post_init_hook",
     "installable": True,
     "auto_install": False,
     "development_status": "Beta",

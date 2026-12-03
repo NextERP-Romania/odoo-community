@@ -299,6 +299,79 @@ class TestRetailMarkupRule(TestRetailCommon):
         self.assertEqual(picking.state, "done")
         self.assertEqual(len(picking.l10n_ro_price_change_ids), 1)
 
+    def _sequence(self):
+        return self.env["ir.sequence"].search(
+            [
+                ("code", "=", "l10n.ro.retail.price.change"),
+                ("company_id", "=", self.env.company.id),
+            ],
+            limit=1,
+        )
+
+    def test_numbering_without_gaps(self):
+        """The series is gapless, the drafts raised by a receipt carry no
+        number, and a refusal on one shop's document does not leave the
+        other one holding a number: the numbers are taken once all are
+        posted, consecutively."""
+        sequence = self._sequence()
+        self.assertEqual(sequence.implementation, "no_gap")
+        self.warehouse_mag2.partner_id = self.env["res.partner"].create(
+            {"name": "Magazin 2 Arad", "state_id": self.state_ar.id}
+        )
+        self._set_initial_stock(self.loc_mag2, self.product, 3)
+        picking = self._receipt(5, 1100)
+        next_before = sequence.number_next_actual
+
+        PriceChange = type(self.env["l10n.ro.retail.price.change"])
+        origin = PriceChange._post_one
+        mag2 = self.warehouse_mag2
+
+        def refuse_mag2(doc):
+            if doc.warehouse_id == mag2:
+                raise UserError(self.env._("Approval needed"))
+            return origin(doc)
+
+        PriceChange._post_one = refuse_mag2
+        try:
+            # Not assertRaises: its savepoint would hide what was written.
+            picking.button_validate()
+            self.fail("The validation should have been refused")
+        except UserError as error:
+            self.assertIn("Approval needed", str(error))
+        finally:
+            PriceChange._post_one = origin
+        docs = picking.l10n_ro_price_change_ids
+        self.assertEqual(len(docs), 2)
+        self.assertTrue(all(d.l10n_ro_number_at_post for d in docs))
+        self.assertTrue(all(d.name.startswith("Draft") for d in docs))
+        sequence.invalidate_recordset()
+        self.assertEqual(sequence.number_next_actual, next_before)
+
+        # In production the refusal rolls all of it back; what matters here
+        # is that nothing of the series was taken before it.
+
+    def test_numbered_when_posted(self):
+        """A receipt's documents are numbered from the series once posted,
+        consecutively."""
+        sequence = self._sequence()
+        self.warehouse_mag2.partner_id = self.env["res.partner"].create(
+            {"name": "Magazin 2 Arad", "state_id": self.state_ar.id}
+        )
+        self._set_initial_stock(self.loc_mag2, self.product, 3)
+        picking = self._receipt(5, 1100)
+        next_before = sequence.number_next_actual
+        picking.button_validate()
+        docs = picking.l10n_ro_price_change_ids
+        self.assertEqual(len(docs), 2)
+        self.assertFalse(any(d.l10n_ro_number_at_post for d in docs))
+        sequence.invalidate_recordset()
+        self.assertEqual(sequence.number_next_actual, next_before + 2)
+        expected = {
+            sequence.get_next_char(next_before),
+            sequence.get_next_char(next_before + 1),
+        }
+        self.assertEqual(set(docs.mapped("name")), expected)
+
     def test_older_dearer_stock_drives_price(self):
         """Old stock at 1100 already in the zone, new purchase at 800: the
         required price follows the old stock, not the new cost."""
