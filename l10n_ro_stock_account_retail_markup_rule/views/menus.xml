@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
     <menuitem
-        id="menu_retail_price_request"
-        name="Price Change Requests"
-        parent="stock.menu_stock_warehouse_mgmt"
-        action="action_retail_price_request"
-        sequence="61"
-    />
-    <menuitem
         id="menu_retail_zone"
         name="Retail Zones"
         parent="stock.menu_stock_config_settings"

@@ -22,15 +22,15 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button
-                            name="action_view_price_requests"
+                            name="action_view_price_changes"
                             type="object"
                             class="oe_stat_button"
                             icon="fa-tags"
                         >
                             <field
-                                name="price_request_count"
+                                name="price_change_count"
                                 widget="statinfo"
-                                string="Price Requests"
+                                string="Price Changes"
                             />
                         </button>
                     </div>

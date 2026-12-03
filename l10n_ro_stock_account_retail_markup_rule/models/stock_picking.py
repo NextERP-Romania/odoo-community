@@ -3,7 +3,6 @@
 # (https://www.odoo.com/documentation/user/19.0/legal/licenses/licenses.html#).
 
 from collections import defaultdict
-from contextlib import contextmanager
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -14,29 +13,31 @@ from odoo.tools import float_compare, float_is_zero
 class StockPicking(models.Model):
     _inherit = "stock.picking"
 
-    l10n_ro_price_request_ids = fields.One2many(
-        "l10n.ro.retail.price.request", "picking_id", string="Price Change Requests"
+    l10n_ro_price_change_ids = fields.One2many(
+        "l10n.ro.retail.price.change",
+        "l10n_ro_picking_id",
+        string="Price Changes",
     )
-    l10n_ro_price_request_count = fields.Integer(
-        compute="_compute_l10n_ro_price_request_count"
+    l10n_ro_price_change_count = fields.Integer(
+        compute="_compute_l10n_ro_price_change_count"
     )
 
-    @api.depends("l10n_ro_price_request_ids")
-    def _compute_l10n_ro_price_request_count(self):
+    @api.depends("l10n_ro_price_change_ids")
+    def _compute_l10n_ro_price_change_count(self):
         for picking in self:
-            picking.l10n_ro_price_request_count = len(picking.l10n_ro_price_request_ids)
+            picking.l10n_ro_price_change_count = len(picking.l10n_ro_price_change_ids)
 
-    def action_view_l10n_ro_price_requests(self):
+    def action_view_l10n_ro_price_changes(self):
         self.ensure_one()
         action = self.env["ir.actions.act_window"]._for_xml_id(
-            "l10n_ro_stock_account_retail_markup_rule.action_retail_price_request"
+            "l10n_ro_stock_account_retail_price_change.action_retail_price_change"
         )
-        action["domain"] = [("picking_id", "=", self.id)]
+        action["domain"] = [("l10n_ro_picking_id", "=", self.id)]
         action["context"] = {}
-        if len(self.l10n_ro_price_request_ids) == 1:
+        if len(self.l10n_ro_price_change_ids) == 1:
             action["view_mode"] = "form"
             action["views"] = [(False, "form")]
-            action["res_id"] = self.l10n_ro_price_request_ids.id
+            action["res_id"] = self.l10n_ro_price_change_ids.id
         return action
 
     def _l10n_ro_markup_moves(self):
@@ -50,179 +51,118 @@ class StockPicking(models.Model):
         )
 
     def _l10n_ro_missing_prices(self):
-        """``{(picking, zone): {product_id: line values}}`` for the products
-        whose zone shelf price is below the price the minimum markup needs,
-        and that no approved request of the receipt covers yet."""
+        """``{(picking, zone, warehouse): {product_id: line values}}`` for the
+        products whose zone shelf price is below the price the minimum markup
+        needs."""
         missing = defaultdict(dict)
         moves = self._l10n_ro_markup_moves()
         if not moves:
             return missing
-        for (picking, zone, product), vals in moves._l10n_ro_required_prices().items():
-            if picking.l10n_ro_price_request_ids._l10n_ro_covers(
-                product, vals["proposed_price"]
-            ):
-                continue
-            missing[(picking, zone)][product.id] = vals
+        required = moves._l10n_ro_required_prices()
+        for (picking, zone, warehouse, product), vals in required.items():
+            missing[(picking, zone, warehouse)][product.id] = vals
         return missing
 
     def l10n_ro_retail_price_check(self):
-        """Light check for the point of sale: is the receipt blocked by the
-        minimum markup, and by which request.
+        """Light check for the point of sale: will validating the receipt
+        raise the zone shelf prices, and for which products.
 
-        Nothing is created; ``request_name`` is the request waiting for
-        approval, if one was already sent.
+        Nothing is created.
 
-        :returns: ``{picking_id: {"blocked", "request_id", "request_name",
-            "request_state", "products"}}``
+        :returns: ``{picking_id: {"price_change", "products", "documents"}}``
         """
-        missing = self._l10n_ro_missing_prices()
+        missing = self.sudo()._l10n_ro_missing_prices()
         result = {}
         for picking in self:
             products = [
                 product_id
-                for (pick, _zone), lines in missing.items()
-                if pick == picking
+                for (pick, _zone, _wh), lines in missing.items()
+                if pick.id == picking.id
                 for product_id in lines
             ]
-            request = (
-                picking.l10n_ro_price_request_ids.filtered(
-                    lambda r: r.state == "draft"
-                )[:1]
-                or picking.l10n_ro_price_request_ids[:1]
-            )
+            docs = picking.sudo().l10n_ro_price_change_ids
             result[picking.id] = {
-                "blocked": bool(products),
-                "request_id": request.id or False,
-                "request_name": request.name or False,
-                "request_state": request.state or False,
+                "price_change": bool(products),
                 "products": self.env["product.product"]
                 .browse(products)
                 .mapped("display_name"),
+                "documents": [(d.id, d.name, d.state) for d in docs],
             }
         return result
 
     def _action_done(self):
-        missing = self._l10n_ro_missing_prices()
+        # An internal computation over moves, costs and valuation: whoever
+        # validates is not expected to read all of it.
+        missing = self.sudo()._l10n_ro_missing_prices()
         if missing:
-            self._l10n_ro_block(missing)
+            self._l10n_ro_raise_prices(missing)
         return super()._action_done()
 
-    @contextmanager
-    def _l10n_ro_request_env(self):
-        """An environment on its own transaction, committed on exit.
+    def _l10n_ro_raise_prices(self, missing):
+        """Raise and post the price change documents of the zone.
 
-        The refusal of the receipt rolls back its transaction, and a request
-        lost with it would never reach the zone manager. Under tests the
-        transaction of the test is used instead: a separate one would not see
-        the receipt, which is never committed there.
+        One document per shop of the zone holding the products, and always
+        one for the receiving shop, with the required prices; the receiving
+        shop's is posted first and writes them on the zone pricelist, the
+        others revalue their stock. Posting goes through the ordinary
+        ``action_post`` as the current user, so an approval rule guarding it
+        can stop the receipt until the zone manager approves.
+        """
+        PriceChange = self.env["l10n.ro.retail.price.change"]
+        for (picking, zone, warehouse), lines in missing.items():
+            prices = {pid: vals["proposed_price"] for pid, vals in lines.items()}
+            docs = PriceChange.sudo()._l10n_ro_open_for_receipt(
+                picking, zone, warehouse, prices
+            )
+            docs = docs.sorted(lambda d, w=warehouse: d.warehouse_id != w)
+            try:
+                for doc in docs:
+                    doc.with_env(self.env(su=False)).action_post()
+            except UserError as error:
+                self._l10n_ro_keep_documents(picking, zone, warehouse, prices)
+                raise error
+
+    def _l10n_ro_keep_documents(self, picking, zone, warehouse, prices):
+        """Save the documents of a refused validation in their own transaction.
+
+        The refusal rolls the receipt back, documents included, and an
+        approval rule can only keep its request for a document that is
+        committed. So the drafts are raised again on a separate transaction,
+        committed, and posted once more there: a guard then opens its request
+        for good. The next validation of the receipt finds them and posts
+        them, once approved. Under tests the transaction of the test is kept.
         """
         if odoo_module.current_test:
-            yield self.env
+            return
+        if not self.env["stock.picking"].browse(picking.id).exists():
             return
         with self.env.registry.cursor() as cr:
-            env = self.env(cr=cr)
-            if len(env["stock.picking"].browse(self.ids).exists()) != len(self):
-                # The receipt was created in this very transaction (from the
-                # point of sale, say): the request can only live in it too.
-                env = self.env
-            yield env
-
-    @api.model
-    def _l10n_ro_request_upsert(self, Request, picking, zone, lines):
-        """The draft request of the receipt for the zone, created or topped
-        up. A line is only raised, never lowered: a price the manager already
-        set higher is kept."""
-        request = Request.search(
-            [
-                ("picking_id", "=", picking.id),
-                ("zone_id", "=", zone.id),
-                ("state", "=", "draft"),
-            ],
-            limit=1,
-        )
-        if not request:
-            return Request.create(
-                {
-                    "zone_id": zone.id,
-                    "company_id": zone.company_id.id,
-                    "picking_id": picking.id,
-                    "partner_id": picking.partner_id.id,
-                    "line_ids": [(0, 0, vals) for vals in lines.values()],
-                }
-            )
-        existing = {ln.product_id.id: ln for ln in request.line_ids}
-        commands = []
-        for product_id, vals in lines.items():
-            line = existing.get(product_id)
-            if not line:
-                commands.append((0, 0, vals))
-            elif line.approved_price < vals["proposed_price"]:
-                commands.append((1, line.id, vals))
-        if commands:
-            request.line_ids = commands
-        return request
-
-    def _l10n_ro_block(self, missing):
-        """Open the price change requests and ask to apply them.
-
-        Applying a request is reserved to the zone manager (or to whoever an
-        approval rule on ``action_apply`` lets through): for anybody else the
-        receipt is refused and the manager gets the request. A zone manager
-        validating the receipt himself applies it on the spot, and so does
-        anybody once an approval rule has been satisfied.
-        """
-        names = []
-        all_applied = True
-        with self._l10n_ro_request_env() as env:
-            # Never as superuser: the rights check, and any approval guard,
-            # let superuser calls through, and the point is to stop here.
-            env = env(su=False)
-            Request = env["l10n.ro.retail.price.request"]
-            for (picking, zone), lines in missing.items():
-                request = self._l10n_ro_request_upsert(
-                    Request.sudo(), picking, zone, lines
-                ).sudo(False)
-                # No savepoint: the approval guard opens its request in this
-                # transaction when the price request is not committed yet, and
-                # rolling back to a savepoint would drop it.
-                try:
-                    request.action_apply()
-                except UserError:
-                    all_applied = False
-                    names.append(
-                        self.env._(
-                            "%(request)s (zone %(zone)s, manager %(manager)s)",
-                            request=request.name,
-                            zone=zone.name,
-                            manager=zone.manager_id.name or self.env._("not set"),
-                        )
-                    )
-            same_transaction = env.cr is self.env.cr
-        if all_applied:
-            if same_transaction:
-                self.env.invalidate_all()
-                if not self._l10n_ro_missing_prices():
-                    return
-            raise UserError(
-                self.env._(
-                    "The shelf prices of the zone were updated to keep the "
-                    "minimum markup. Validate the receipt again."
+            env = self.env(cr=cr, su=False)
+            if not env["stock.picking"].browse(picking.id).exists():
+                # Created in the refused transaction: nothing to attach to.
+                return
+            docs = (
+                env["l10n.ro.retail.price.change"]
+                .sudo()
+                ._l10n_ro_open_for_receipt(
+                    picking.with_env(env),
+                    zone.with_env(env),
+                    warehouse.with_env(env),
+                    prices,
                 )
+                .sudo(False)
             )
-        products = self.env["product.product"].browse(
-            {pid for lines in missing.values() for pid in lines}
-        )
-        raise UserError(
-            self.env._(
-                "This receipt cannot be validated yet.\n\n"
-                "The current shelf price of %(products)s no longer keeps the "
-                "minimum markup over the purchase cost. A price change request "
-                "was sent to the zone manager: %(requests)s.\n\n"
-                "Validate the receipt again once the request is approved and applied.",
-                products=", ".join(products.mapped("display_name")),
-                requests="; ".join(names),
-            )
-        )
+            cr.commit()  # pylint: disable=invalid-commit
+            # Every document is tried, so a guard opens all its requests at
+            # once; whatever posts here is undone, posting belongs to the
+            # validation of the receipt.
+            for doc in docs.sorted(lambda d, w=warehouse: d.warehouse_id != w):
+                try:
+                    with cr.savepoint():
+                        doc.action_post()
+                except UserError:
+                    continue
+            cr.rollback()
 
 
 class StockMove(models.Model):
@@ -287,7 +227,7 @@ class StockMove(models.Model):
         return self.price_unit or self.product_id.standard_price
 
     def _l10n_ro_required_prices(self):
-        """``{(picking, zone, product): line values}`` for the products whose
+        """``{(picking, zone, warehouse, product): line values}`` for the products whose
         zone shelf price is below the minimum markup over the highest unit
         cost: the one received or one still held in the zone."""
         held = self._l10n_ro_zone_held_costs()
@@ -321,7 +261,7 @@ class StockMove(models.Model):
                 <= 0
             ):
                 continue
-            key = (picking, zone, product)
+            key = (picking, zone, warehouse, product)
             if key in result and result[key]["proposed_price"] >= proposed:
                 continue
             result[key] = {

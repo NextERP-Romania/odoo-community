@@ -13,9 +13,9 @@ criterion it sets matches (a category rule also covers its subcategories).
 The most restrictive rule wins: the one setting more criteria; on a tie,
 product, then category (closest first), then supplier, then zone.
 
-A receipt from a supplier into a shop of a zone cannot be validated while
-the shelf price of the zone no longer keeps the minimum markup over the
-highest unit cost among the goods received and the goods still in stock in
-the shops of the zone. A price change request is sent to the zone manager
-instead; once applied, the new prices are on the zone pricelist and the
-receipt can be validated.
+When a receipt from a supplier into a shop of a zone is validated and the
+shelf price of the zone no longer keeps the minimum markup over the highest
+unit cost among the goods received and the goods still in stock in the
+shops of the zone, retail price change documents (Proces Verbal) are
+raised and posted with the required prices: the new price is written once,
+on the zone pricelist, and the stock of the shops is revalued.

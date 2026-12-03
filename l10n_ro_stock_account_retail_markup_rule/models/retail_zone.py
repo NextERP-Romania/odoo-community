@@ -29,7 +29,8 @@ class RetailZone(models.Model):
         "res.users",
         string="Zone Manager",
         tracking=True,
-        help="Approves the price change requests raised for the shops of the zone.",
+        help="Posts (or approves) the price change documents raised for the "
+        "shops of the zone.",
     )
     state_ids = fields.Many2many(
         "res.country.state",
@@ -46,7 +47,7 @@ class RetailZone(models.Model):
         string="Zone Pricelist",
         tracking=True,
         help="Shelf pricelist of the zone (VAT included). The pricelists of "
-        "the shops in the zone are based on it; approved price change requests write "
+        "the shops in the zone are based on it; price changes raised on receipts write "
         "their prices here.",
     )
     warehouse_ids = fields.One2many(
@@ -63,7 +64,7 @@ class RetailZone(models.Model):
         "or supplier rule matches.",
     )
     rule_ids = fields.One2many("l10n.ro.retail.markup.rule", "zone_id")
-    price_request_count = fields.Integer(compute="_compute_price_request_count")
+    price_change_count = fields.Integer(compute="_compute_price_change_count")
 
     def _zone_rule(self):
         self.ensure_one()
@@ -90,14 +91,16 @@ class RetailZone(models.Model):
                     }
                 )
 
-    def _compute_price_request_count(self):
+    def _compute_price_change_count(self):
         groups = dict(
-            self.env["l10n.ro.retail.price.request"]._read_group(
-                [("zone_id", "in", self.ids)], ["zone_id"], ["__count"]
+            self.env["l10n.ro.retail.price.change"]._read_group(
+                [("l10n_ro_retail_zone_id", "in", self.ids)],
+                ["l10n_ro_retail_zone_id"],
+                ["__count"],
             )
         )
         for zone in self:
-            zone.price_request_count = groups.get(zone, 0)
+            zone.price_change_count = groups.get(zone, 0)
 
     @api.constrains("state_ids", "company_id", "active")
     def _check_unique_county(self):
@@ -119,11 +122,10 @@ class RetailZone(models.Model):
                     )
                 )
 
-    def action_view_price_requests(self):
+    def action_view_price_changes(self):
         self.ensure_one()
         action = self.env["ir.actions.act_window"]._for_xml_id(
-            "l10n_ro_stock_account_retail_markup_rule.action_retail_price_request"
+            "l10n_ro_stock_account_retail_price_change.action_retail_price_change"
         )
-        action["domain"] = [("zone_id", "=", self.id)]
-        action["context"] = {"default_zone_id": self.id}
+        action["domain"] = [("l10n_ro_retail_zone_id", "=", self.id)]
         return action

@@ -382,12 +382,12 @@ criterion it sets matches (a category rule also covers its
 subcategories). The most restrictive rule wins: the one setting more
 criteria; on a tie, product, then category (closest first), then
 supplier, then zone.</p>
-<p>A receipt from a supplier into a shop of a zone cannot be validated
-while the shelf price of the zone no longer keeps the minimum markup
-over the highest unit cost among the goods received and the goods still
-in stock in the shops of the zone. A price change request is sent to the
-zone manager instead; once applied, the new prices are on the zone
-pricelist and the receipt can be validated.</p>
+<p>When a receipt from a supplier into a shop of a zone is validated and
+the shelf price of the zone no longer keeps the minimum markup over the
+highest unit cost among the goods received and the goods still in stock
+in the shops of the zone, retail price change documents (Proces Verbal)
+are raised and posted with the required prices: the new price is written
+once, on the zone pricelist, and the stock of the shops is revalued.</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -423,23 +423,19 @@ supplier, category or product (or combinations of them) in <em>Inventory
 <li>Validate a receipt from a supplier into a retail warehouse of a zone,
 from the back office or from the point of sale.</li>
 <li>When the shelf price of the zone no longer keeps the minimum markup,
-the validation is refused with a message naming the price change
-request sent to the zone manager, who gets an activity. The request
-is reachable from the <em>Price change request</em> button of the receipt
-and from <em>Inventory &gt; Operations &gt; Price Change Requests</em>.</li>
-<li>The zone manager (or an inventory administrator) reviews the lines,
-may raise the approved price, and clicks <em>Apply</em>. A zone manager or
-an inventory administrator validating the receipt himself applies the
-request on the spot.</li>
-<li>The applied prices are written as fixed prices on the zone pricelist,
-and a draft retail price change document (Proces Verbal) is opened
-for every shop of the zone that holds the product.</li>
-<li>Validate the receipt again.</li>
+the validation raises a retail price change document (Proces Verbal)
+with the required prices for the receiving shop and for every other
+shop of the zone holding the products, and posts them: the receiving
+shop’s document writes the prices on the zone pricelist, which the
+shop pricelists are based on, and the others revalue their stock. The
+receipt is then validated at the new shelf price.</li>
+<li>The documents are reachable from the <em>Price Changes</em> button of the
+receipt, and carry the zone and its manager.</li>
 </ol>
-<p>When an approval rule (for instance from an approval module) guards the
-<em>Apply</em> button of the request, it decides who may apply: the <em>Zone
-Manager</em> field of the request can be used as its approver, and the
-receipt applies the request by itself once the approval is given.</p>
+<p>When an approval rule guards the posting of price change documents, with
+the <em>Zone Manager</em> of the document as approver, the receipt validation
+stops until the zone manager approves; validating the receipt again then
+posts the drafts and goes through.</p>
 </div>
 <div class="section" id="changelog">
 <h1><a class="toc-backref" href="#toc-entry-3">Changelog</a></h1>
@@ -447,7 +443,7 @@ receipt applies the request by itself once the approval is given.</p>
 <h2><a class="toc-backref" href="#toc-entry-4">19.0.1.0.0</a></h2>
 <ul class="simple">
 <li>Initial version: retail zones by county, minimum markup rules, and
-price change requests blocking supplier receipts until approved.</li>
+zone price change documents posted on supplier receipts.</li>
 </ul>
 </div>
 </div>

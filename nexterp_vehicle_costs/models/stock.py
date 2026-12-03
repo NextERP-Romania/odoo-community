@@ -172,15 +172,18 @@ class StockMove(models.Model):
                     )
         res = super()._action_done(cancel_backorder=cancel_backorder)
         for move in res:
+            # Whoever validates a transfer is not necessarily a fleet user: the
+            # check for an existing cost is internal.
+            costs = move.sudo().cost_ids
             if (
                 move.vehicle_id
-                and not move.cost_ids
+                and not costs
                 and move.location_dest_id.usage in ["consume", "usage_giving"]
             ):
                 move.create_vehicle_cost()
             elif (
-                not move.cost_ids
-                and move.origin_returned_move_id.cost_ids
+                not costs
+                and move.origin_returned_move_id.sudo().cost_ids
                 and move.location_id.usage in ["consume", "usage_giving"]
             ):
                 # goods coming back from the vehicle: the cost is reversed

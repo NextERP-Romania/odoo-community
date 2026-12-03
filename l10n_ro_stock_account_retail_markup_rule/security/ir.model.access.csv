@@ -3,7 +3,3 @@ access_l10n_ro_retail_zone_user,l10n.ro.retail.zone user,model_l10n_ro_retail_zo
 access_l10n_ro_retail_zone_manager,l10n.ro.retail.zone manager,model_l10n_ro_retail_zone,stock.group_stock_manager,1,1,1,1
 access_l10n_ro_retail_markup_rule_user,l10n.ro.retail.markup.rule user,model_l10n_ro_retail_markup_rule,stock.group_stock_user,1,0,0,0
 access_l10n_ro_retail_markup_rule_manager,l10n.ro.retail.markup.rule manager,model_l10n_ro_retail_markup_rule,stock.group_stock_manager,1,1,1,1
-access_l10n_ro_retail_price_request_user,l10n.ro.retail.price.request user,model_l10n_ro_retail_price_request,stock.group_stock_user,1,1,0,0
-access_l10n_ro_retail_price_request_manager,l10n.ro.retail.price.request manager,model_l10n_ro_retail_price_request,stock.group_stock_manager,1,1,1,1
-access_l10n_ro_retail_price_request_line_user,l10n.ro.retail.price.request.line user,model_l10n_ro_retail_price_request_line,stock.group_stock_user,1,1,0,0
-access_l10n_ro_retail_price_request_line_manager,l10n.ro.retail.price.request.line manager,model_l10n_ro_retail_price_request_line,stock.group_stock_manager,1,1,1,1

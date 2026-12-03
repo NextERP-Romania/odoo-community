@@ -1,20 +1,16 @@
 1. Validate a receipt from a supplier into a retail warehouse of a zone,
    from the back office or from the point of sale.
-2. When the shelf price of the zone no longer keeps the minimum markup,
-   the validation is refused with a message naming the price change
-   request sent to the zone manager, who gets an activity. The request is
-   reachable from the *Price change request* button of the receipt and
-   from *Inventory > Operations > Price Change Requests*.
-3. The zone manager (or an inventory administrator) reviews the lines,
-   may raise the approved price, and clicks *Apply*. A zone manager or an
-   inventory administrator validating the receipt himself applies the
-   request on the spot.
-4. The applied prices are written as fixed prices on the zone pricelist,
-   and a draft retail price change document (Proces Verbal) is opened for
-   every shop of the zone that holds the product.
-5. Validate the receipt again.
+2. When the shelf price of the zone no longer keeps the minimum markup, the
+   validation raises a retail price change document (Proces Verbal) with
+   the required prices for the receiving shop and for every other shop of
+   the zone holding the products, and posts them: the receiving shop's
+   document writes the prices on the zone pricelist, which the shop
+   pricelists are based on, and the others revalue their stock. The
+   receipt is then validated at the new shelf price.
+3. The documents are reachable from the *Price Changes* button of the
+   receipt, and carry the zone and its manager.
 
-When an approval rule (for instance from an approval module) guards the
-*Apply* button of the request, it decides who may apply: the *Zone
-Manager* field of the request can be used as its approver, and the
-receipt applies the request by itself once the approval is given.
+When an approval rule guards the posting of price change documents, with
+the *Zone Manager* of the document as approver, the receipt validation
+stops until the zone manager approves; validating the receipt again then
+posts the drafts and goes through.

@@ -21,7 +21,7 @@
         "security/ir.model.access.csv",
         "views/retail_zone_view.xml",
         "views/retail_markup_rule_view.xml",
-        "views/retail_price_request_view.xml",
+        "views/retail_price_change_view.xml",
         "views/stock_warehouse_view.xml",
         "views/stock_picking_view.xml",
         "views/menus.xml",

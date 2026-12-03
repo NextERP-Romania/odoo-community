@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <record id="view_picking_form_price_request" model="ir.ui.view">
-        <field name="name">stock.picking.form.l10n.ro.price.request</field>
+    <record id="view_picking_form_price_change" model="ir.ui.view">
+        <field name="name">stock.picking.form.l10n.ro.price.change</field>
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock.view_picking_form" />
         <field name="arch" type="xml">
             <div name="button_box" position="inside">
                 <button
-                    name="action_view_l10n_ro_price_requests"
+                    name="action_view_l10n_ro_price_changes"
                     type="object"
                     class="oe_stat_button"
                     icon="fa-tags"
-                    invisible="not l10n_ro_price_request_count"
+                    invisible="not l10n_ro_price_change_count"
                 >
                     <field
-                        name="l10n_ro_price_request_count"
+                        name="l10n_ro_price_change_count"
                         widget="statinfo"
-                        string="Price change request"
+                        string="Price Changes"
                     />
                 </button>
             </div>

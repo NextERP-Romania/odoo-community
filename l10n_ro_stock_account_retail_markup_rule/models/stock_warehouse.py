@@ -15,7 +15,7 @@ class StockWarehouse(models.Model):
         store=True,
         index="btree_not_null",
         help="Zone of the shop, from the county of the warehouse address: "
-        "its manager approves the price change requests raised on receipts, "
+        "its manager posts the price changes raised on receipts, "
         "and its minimum markup rules apply.",
     )
 

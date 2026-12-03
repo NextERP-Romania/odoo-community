@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later
 # (https://www.odoo.com/documentation/user/19.0/legal/licenses/licenses.html#).
 
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import new_test_user, tagged
 
 from odoo.addons.l10n_ro_stock_account_retail.tests.common import (
@@ -19,16 +19,6 @@ class TestRetailMarkupRule(TestRetailCommon):
         cls.zone_manager = new_test_user(
             cls.env,
             login="zone_manager",
-            groups="stock.group_stock_user,base.group_user",
-        )
-        cls.cashier = new_test_user(
-            cls.env,
-            login="cashier",
-            groups="stock.group_stock_user,base.group_user",
-        )
-        cls.other_user = new_test_user(
-            cls.env,
-            login="other_stock_user",
             groups="stock.group_stock_user,base.group_user",
         )
         Item = cls.env["product.pricelist.item"].with_context(
@@ -88,7 +78,6 @@ class TestRetailMarkupRule(TestRetailCommon):
             }
         )
         cls.Rule = cls.env["l10n.ro.retail.markup.rule"]
-        cls.Request = cls.env["l10n.ro.retail.price.request"]
 
     def _receipt(self, qty, price_unit):
         po = self.env["purchase.order"].create(
@@ -113,15 +102,6 @@ class TestRetailMarkupRule(TestRetailCommon):
         picking.move_ids._set_quantity_done(qty)
         picking.move_ids.picked = True
         return picking
-
-    def _validate_blocked(self, picking):
-        """Validate expecting the refusal. Not ``assertRaises``: its savepoint
-        would also roll back the request the refusal sends."""
-        try:
-            picking.button_validate()
-        except UserError as error:
-            return str(error)
-        self.fail("The receipt should have been blocked")
 
     def test_zone_from_county(self):
         self.assertEqual(self.warehouse_mag1.l10n_ro_retail_zone_id, self.zone)
@@ -208,88 +188,113 @@ class TestRetailMarkupRule(TestRetailCommon):
             picking = self._receipt(5, price)
             picking.button_validate()
             self.assertEqual(picking.state, "done")
-        self.assertFalse(self.Request.search([]))
+        self.assertFalse(
+            self.env["l10n.ro.retail.price.change"].search(
+                [("l10n_ro_picking_id", "!=", False)]
+            )
+        )
 
-    def _block_dearer_receipt(self):
-        self._receipt(5, 1000).button_validate()
-        picking = self._receipt(5, 1100)
-        check = picking.l10n_ro_retail_price_check()[picking.id]
-        self.assertTrue(check["blocked"])
-        self.assertFalse(check["request_id"])
-        message = self._validate_blocked(picking.with_user(self.cashier))
-        request = picking.l10n_ro_price_request_ids
-        self.assertEqual(len(request), 1)
-        self.assertIn(request.name, message)
-        self.assertEqual(request.state, "draft")
-        self.assertNotEqual(picking.state, "done")
-        return picking, request
-
-    def test_dearer_purchase_blocked_until_applied(self):
-        """A purchase at 1100 needs 1650 + VAT = 1963.50 > 1785: blocked, the
-        request goes to the zone manager; once he applies it the zone
-        pricelist and the shop's draft price change carry the new price, and
-        the receipt goes through."""
-        picking, request = self._block_dearer_receipt()
-        line = request.line_ids
-        self.assertEqual(line.product_id, self.product)
-        self.assertAlmostEqual(line.current_price, 1785.0)
-        self.assertAlmostEqual(line.new_cost, 1100.0)
-        self.assertAlmostEqual(line.min_markup, 50.0)
-        self.assertAlmostEqual(line.proposed_price, 1963.5)
-        self.assertEqual(picking.l10n_ro_price_request_count, 1)
-        self.assertEqual(request.manager_id, self.zone_manager)
-        self.assertEqual(request.activity_ids.user_id, self.zone_manager)
-
-        # Validating again reuses the pending request.
-        self._validate_blocked(picking.with_user(self.cashier))
-        self.assertEqual(picking.l10n_ro_price_request_ids, request)
-        check = picking.l10n_ro_retail_price_check()[picking.id]
-        self.assertEqual(check["request_name"], request.name)
-
-        with self.assertRaises(AccessError):
-            request.with_user(self.other_user).action_apply()
-        line.approved_price = 1900.0
-        with self.assertRaises(UserError):
-            request.with_user(self.zone_manager).action_apply()
-        line.approved_price = 1963.5
-        request.with_user(self.zone_manager).action_apply()
-        self.assertEqual(request.state, "applied")
-        self.assertFalse(request.activity_ids)
-
-        item = self.zone_pricelist.item_ids.filtered(
+    def _zone_items(self):
+        return self.zone_pricelist.item_ids.filtered(
             lambda i: i.product_id == self.product
         )
-        self.assertEqual(item.fixed_price, 1963.5)
-        self.assertAlmostEqual(
-            self.pricelist_mag1._get_product_price(self.product, 1.0), 1963.5
-        )
-        document = self.env["l10n.ro.retail.price.change"].search(
-            [
-                ("warehouse_id", "=", self.warehouse_mag1.id),
-                ("state", "=", "draft"),
-            ]
-        )
-        self.assertTrue(document, "A draft price change document is expected")
-        pv_line = document.line_ids.filtered(lambda ln: ln.product_id == self.product)
-        self.assertAlmostEqual(pv_line.new_price_with_vat, 1963.5)
 
-        self.assertFalse(picking.l10n_ro_retail_price_check()[picking.id]["blocked"])
-        # The valuation entries need accounting rights the test cashier does
-        # not have: the final validation is done by the default user.
-        picking.button_validate()
-        self.assertEqual(picking.state, "done")
+    def test_dearer_purchase_posts_zone_price_change(self):
+        """A purchase at 1100 needs 1650 + VAT = 1963.50 > 1785: validating
+        the receipt posts a price change for every shop of the zone holding
+        the product (the receiving one always); the price lands once, on the
+        zone pricelist, and the receipt goes through."""
+        # MAG2 is in the zone too and holds the product.
+        self.warehouse_mag2.partner_id = self.env["res.partner"].create(
+            {"name": "Magazin 2 Arad", "state_id": self.state_ar.id}
+        )
+        self.assertEqual(self.warehouse_mag2.l10n_ro_retail_zone_id, self.zone)
+        self.pricelist_mag2.item_ids.with_context(skip_retail_price_change=True).write(
+            {"base": "pricelist", "base_pricelist_id": self.zone_pricelist.id}
+        )
+        self._set_initial_stock(self.loc_mag2, self.product, 3)
 
-    def test_stock_manager_applies_on_validation(self):
-        """An inventory administrator validating the receipt applies the
-        request on the spot and the receipt goes through."""
         self._receipt(5, 1000).button_validate()
         picking = self._receipt(5, 1100)
+        check = picking.l10n_ro_retail_price_check()[picking.id]
+        self.assertTrue(check["price_change"])
         picking.button_validate()
         self.assertEqual(picking.state, "done")
-        self.assertEqual(picking.l10n_ro_price_request_ids.state, "applied")
+
+        docs = picking.l10n_ro_price_change_ids
+        self.assertEqual(docs.warehouse_id, self.warehouse_mag1 | self.warehouse_mag2)
+        self.assertEqual(set(docs.mapped("state")), {"done"})
+        self.assertEqual(docs.pricelist_id, self.zone_pricelist)
+        self.assertEqual(docs.l10n_ro_retail_zone_id, self.zone)
+        self.assertEqual(docs.l10n_ro_zone_manager_id, self.zone_manager)
+        self.assertEqual(picking.l10n_ro_price_change_count, 2)
+        doc1 = docs.filtered(lambda d: d.warehouse_id == self.warehouse_mag1)
+        doc2 = docs - doc1
+        line = doc1.line_ids
+        self.assertEqual(line.quantity, 5)
+        self.assertAlmostEqual(line.l10n_ro_required_price, 1963.5)
+        self.assertAlmostEqual(line.new_price_with_vat, 1963.5)
+        self.assertTrue(doc2.account_move_id, "MAG2 stock must be revalued")
+
+        self.assertEqual(len(self._zone_items()), 1)
+        self.assertEqual(self._zone_items().fixed_price, 1963.5)
+        for pricelist in (self.pricelist_mag1, self.pricelist_mag2):
+            self.assertAlmostEqual(
+                pricelist._get_product_price(self.product, 1.0), 1963.5
+            )
+            self.assertFalse(
+                pricelist.item_ids.filtered(lambda i: i.product_id == self.product)
+            )
+        # The received goods entered at the new shelf price.
+        self.assertFalse(
+            picking.l10n_ro_retail_price_check()[picking.id]["price_change"]
+        )
+
+    def test_first_receipt_without_stock(self):
+        """A shop holding none of the product yet still gets a document
+        (with nothing to revalue) raising the zone price; the check is
+        readable by a plain inventory user."""
+        picking = self._receipt(5, 1100)
+        cashier = new_test_user(
+            self.env, login="cashier", groups="stock.group_stock_user,base.group_user"
+        )
+        self.assertTrue(
+            picking.with_user(cashier).l10n_ro_retail_price_check()[picking.id][
+                "price_change"
+            ]
+        )
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        doc = picking.l10n_ro_price_change_ids
+        self.assertEqual(doc.warehouse_id, self.warehouse_mag1)
+        self.assertEqual(doc.state, "done")
+        self.assertEqual(doc.line_ids.quantity, 0)
+        self.assertFalse(doc.account_move_id)
         self.assertAlmostEqual(
             self.zone_pricelist._get_product_price(self.product, 1.0), 1963.5
         )
+
+    def test_refused_post_stops_receipt(self):
+        """When posting the price change is refused (an approval rule, say),
+        the receipt is not validated; once it may post, validating again
+        reuses the draft and goes through."""
+        picking = self._receipt(5, 1100)
+        PriceChange = type(self.env["l10n.ro.retail.price.change"])
+        origin = PriceChange.action_post
+
+        def refuse(records):
+            raise UserError(self.env._("Approval needed"))
+
+        PriceChange.action_post = refuse
+        try:
+            with self.assertRaisesRegex(UserError, "Approval needed"):
+                picking.button_validate()
+        finally:
+            PriceChange.action_post = origin
+        self.assertNotEqual(picking.state, "done")
+        picking.button_validate()
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(len(picking.l10n_ro_price_change_ids), 1)
 
     def test_older_dearer_stock_drives_price(self):
         """Old stock at 1100 already in the zone, new purchase at 800: the
@@ -298,8 +303,6 @@ class TestRetailMarkupRule(TestRetailCommon):
         self._receipt(5, 1100).button_validate()
         self.zone.min_markup = 50.0
         picking = self._receipt(5, 800)
-        self._validate_blocked(picking.with_user(self.cashier))
-        line = picking.l10n_ro_price_request_ids.line_ids
-        self.assertAlmostEqual(line.new_cost, 800.0)
-        self.assertAlmostEqual(line.max_cost, 1100.0)
-        self.assertAlmostEqual(line.proposed_price, 1963.5)
+        picking.button_validate()
+        line = picking.l10n_ro_price_change_ids.line_ids
+        self.assertAlmostEqual(line.l10n_ro_required_price, 1963.5)
