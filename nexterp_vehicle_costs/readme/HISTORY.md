@@ -1,3 +1,8 @@
+## 19.0.1.1.2
+
+- Validating a transfer no longer needs fleet access rights: the check for
+  an existing vehicle cost on the move is read as superuser.
+
 ## 19.0.1.1.1
 
 - Apps listing: English description, configuration and usage, new icon and cover.
