@@ -16,6 +16,42 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: nexterp_stock_inventory
+#. odoo-python
+#: code:addons/nexterp_stock_inventory/models/stock_move.py:0
+msgid "%(qty)s x %(price)s (price on the inventory)"
+msgstr "%(qty)s x %(price)s (prețul din inventar)"
+
+#. module: nexterp_stock_inventory
+#: model:ir.model.fields,help:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__is_extra
+msgid ""
+"A further surplus of a product already counted on the document, at its own "
+"price. It comes in as a separate move, on top of the count of the product's "
+"line."
+msgstr ""
+"Un plus suplimentar al unui produs deja numărat în document, la prețul lui. "
+"Intră ca mișcare separată, peste cantitatea numărată pe linia produsului."
+
+#. module: nexterp_stock_inventory
+#. odoo-python
+#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"A validated inventory can no longer be changed: its count has already been "
+"written into the stock."
+msgstr ""
+"Un inventar validat nu mai poate fi modificat: numărătoarea lui a fost deja "
+"înregistrată în stoc."
+
+#. module: nexterp_stock_inventory
+#. odoo-python
+#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"A validated inventory cannot be deleted: it is the document behind the stock"
+" adjustments it generated."
+msgstr ""
+"Un inventar validat nu poate fi șters: este documentul care stă la baza "
+"ajustărilor de stoc generate."
+
+#. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__accounting_date
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__accounting_date
 msgid "Accounting Date"
@@ -62,7 +98,8 @@ msgstr "Monedă"
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,help:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__product_uom_id
 msgid "Default unit of measure used for all stock operations."
-msgstr "Unitatea de măsură implicită utilizată pentru toate operațiunile de stoc."
+msgstr ""
+"Unitatea de măsură implicită utilizată pentru toate operațiunile de stoc."
 
 #. module: nexterp_stock_inventory
 #: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.inventory_stock_form_view
@@ -77,6 +114,7 @@ msgstr "Diferență"
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__display_name
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__display_name
+#: model:ir.model.fields,field_description:nexterp_stock_inventory.field_stock_move__display_name
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_stock_quant__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
@@ -95,6 +133,11 @@ msgid "Draft"
 msgstr "Ciornă"
 
 #. module: nexterp_stock_inventory
+#: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__is_extra
+msgid "Extra Surplus"
+msgstr "Plus suplimentar"
+
+#. module: nexterp_stock_inventory
 #: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.inventory_stock_form_view
 msgid "Generate Inventory Lines"
 msgstr "Generare linii de inventar"
@@ -102,9 +145,10 @@ msgstr "Generare linii de inventar"
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__id
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__id
+#: model:ir.model.fields,field_description:nexterp_stock_inventory.field_stock_move__id
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_stock_quant__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__inventory_id
@@ -131,6 +175,11 @@ msgstr "Linii inventar"
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__inventory_lines_generated
 msgid "Inventory Lines Generated"
 msgstr "Linii inventar generate"
+
+#. module: nexterp_stock_inventory
+#: model:ir.model.fields,field_description:nexterp_stock_inventory.field_stock_move__nexterp_inventory_price
+msgid "Inventory Price"
+msgstr "Preț inventar"
 
 #. module: nexterp_stock_inventory
 #: model:ir.actions.act_window,name:nexterp_stock_inventory.action_open_stock_inventory
@@ -198,10 +247,25 @@ msgid "Only one inventory line allowed per quant."
 msgstr "Este permisă o singură linie de inventar per poziție de stoc."
 
 #. module: nexterp_stock_inventory
+#: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__standard_price
+msgid "Price"
+msgstr "Preț"
+
+#. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__product_ids
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__product_id
 msgid "Product"
 msgstr "Produs"
+
+#. module: nexterp_stock_inventory
+#. odoo-python
+#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"Product %(product)s is tracked by lot/serial number: the inventory line "
+"needs one."
+msgstr ""
+"Produsul %(product)s este urmărit pe lot/număr de serie: linia de inventar "
+"trebuie să aibă unul."
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__product_lot_id
@@ -217,11 +281,6 @@ msgstr "Poziție de stoc"
 #: model:ir.model,name:nexterp_stock_inventory.model_stock_quant
 msgid "Quants"
 msgstr "Poziții de stoc"
-
-#. module: nexterp_stock_inventory
-#: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__standard_price
-msgid "Standard Price"
-msgstr "Preț standard"
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__state
@@ -242,6 +301,55 @@ msgid "Stock Inventory Line"
 msgstr "Linie inventar stoc"
 
 #. module: nexterp_stock_inventory
+#: model:ir.model,name:nexterp_stock_inventory.model_stock_move
+msgid "Stock Move"
+msgstr "Mișcare stoc"
+
+#. module: nexterp_stock_inventory
+#. odoo-python
+#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"The extra surplus line of %(product)s needs a quantity found in surplus."
+msgstr ""
+"Linia de plus suplimentar pentru %(product)s trebuie să aibă cantitatea "
+"găsită în plus."
+
+#. module: nexterp_stock_inventory
+#. odoo-python
+#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
+msgid "The lines of a validated inventory can no longer be changed."
+msgstr "Liniile unui inventar validat nu mai pot fi modificate."
+
+#. module: nexterp_stock_inventory
+#. odoo-python
+#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
+msgid ""
+"The location, product and lot of an inventory line come from the quant it "
+"counts and cannot be changed; delete the line and add a new one instead."
+msgstr ""
+"Locația, produsul și lotul unei linii de inventar vin din cantitatea de stoc"
+" pe care o numără și nu pot fi modificate; ștergeți linia și adăugați una "
+"nouă."
+
+#. module: nexterp_stock_inventory
+#: model:ir.model.fields,help:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__standard_price
+msgid ""
+"Unit price a surplus comes in at; by default the cost of the product. A "
+"shortage always goes out at cost."
+msgstr ""
+"Prețul unitar la care intră plusul; implicit costul produsului. Un minus "
+"iese întotdeauna la cost."
+
+#. module: nexterp_stock_inventory
+#: model:ir.model.fields,help:nexterp_stock_inventory.field_stock_move__nexterp_inventory_price
+msgid ""
+"Unit price given on the inventory for goods found in surplus. The incoming "
+"inventory move is valued at it instead of the cost."
+msgstr ""
+"Prețul unitar dat în inventar pentru bunurile găsite în plus. Mișcarea de "
+"intrare din inventar se evaluează la acest preț în loc de cost."
+
+#. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__product_uom_id
 msgid "UoM"
 msgstr "UM"
@@ -256,33 +364,3 @@ msgstr "Validare inventar"
 #: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.inventory_stock_form_view
 msgid "Value"
 msgstr "Valoare"
-
-#. module: nexterp_stock_inventory
-#. odoo-python
-#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
-msgid "A validated inventory can no longer be changed: its count has already been written into the stock."
-msgstr "Un inventar validat nu mai poate fi modificat: numărătoarea lui a fost deja înregistrată în stoc."
-
-#. module: nexterp_stock_inventory
-#. odoo-python
-#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
-msgid "A validated inventory cannot be deleted: it is the document behind the stock adjustments it generated."
-msgstr "Un inventar validat nu poate fi șters: este documentul care stă la baza ajustărilor de stoc generate."
-
-#. module: nexterp_stock_inventory
-#. odoo-python
-#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
-msgid "Product %(product)s is tracked by lot/serial number: the inventory line needs one."
-msgstr "Produsul %(product)s este urmărit pe lot/număr de serie: linia de inventar trebuie să aibă unul."
-
-#. module: nexterp_stock_inventory
-#. odoo-python
-#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
-msgid "The lines of a validated inventory can no longer be changed."
-msgstr "Liniile unui inventar validat nu mai pot fi modificate."
-
-#. module: nexterp_stock_inventory
-#. odoo-python
-#: code:addons/nexterp_stock_inventory/models/stock_inventory.py:0
-msgid "The location, product and lot of an inventory line come from the quant it counts and cannot be changed; delete the line and add a new one instead."
-msgstr "Locația, produsul și lotul unei linii de inventar vin din cantitatea de stoc pe care o numără și nu pot fi modificate; ștergeți linia și adăugați una nouă."

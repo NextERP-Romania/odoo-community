@@ -9,6 +9,23 @@ from odoo import fields, models
 class StockQuant(models.Model):
     _inherit = "stock.quant"
 
+    def _get_inventory_move_values(
+        self,
+        qty,
+        location_id,
+        location_dest_id,
+        package_id=False,
+        package_dest_id=False,
+    ):
+        """Carry the price of the inventory line onto a surplus move."""
+        res = super()._get_inventory_move_values(
+            qty, location_id, location_dest_id, package_id, package_dest_id
+        )
+        price = self.env.context.get("nexterp_inventory_prices", {}).get(self.id)
+        if price and location_dest_id.usage == "internal":
+            res["nexterp_inventory_price"] = price
+        return res
+
     def action_apply_inventory(self, date=None):
         """
         Automatically create and validate inventory records when stock quants

@@ -90,6 +90,20 @@ Usage
 Changelog
 =========
 
+19.0.1.2.0 (2026-12-04)
+-----------------------
+
+-  A surplus comes in at the price written on its line (by default the
+   cost of the product), for FIFO and average cost products; a shortage
+   still goes out at cost.
+
+-  A product already counted on the document can get extra lines, each a
+   further surplus at its own price, brought in as a separate move.
+
+-  Inventory lines: without locations or products on the inventory, any
+   internal location and any storable product can be picked on a line;
+   the lot is filtered on the product of the line.
+
 19.0.1.1.1 (2026-11-28)
 -----------------------
 
