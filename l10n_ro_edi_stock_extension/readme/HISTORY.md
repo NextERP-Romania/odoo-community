@@ -1,3 +1,14 @@
+## 20.0.1.7.0 (2026-12-05)
+
+- "Check eTransport" button on transfers and batches runs every check of a send
+  without sending; the extension's checks now also run on a single transfer.
+- Separate "eTransport Carrier" field on transfers and batches, filled from the
+  delivery method, editable after validation and locked once sent.
+- Transport start (today to today + 3) and "UIT valid until" on the transfer;
+  15-day UIT validity for EU entries; confirmation and vehicle change checked
+  against the UIT validity, a vehicle change before the start is left to ANAF.
+- The ANAF list wizard and cron search transfers by the stored UIT.
+
 ## 20.0.1.6.1
 
 - Apps listing: English description, configuration and usage, new icon and cover.

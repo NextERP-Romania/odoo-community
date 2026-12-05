@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,operation
+access_l10n_ro_retail_zone_user,l10n.ro.retail.zone user,model_l10n_ro_retail_zone,stock.group_stock_user,r
+access_l10n_ro_retail_zone_manager,l10n.ro.retail.zone manager,model_l10n_ro_retail_zone,stock.group_stock_manager,crud
+access_l10n_ro_retail_markup_rule_user,l10n.ro.retail.markup.rule user,model_l10n_ro_retail_markup_rule,stock.group_stock_user,r
+access_l10n_ro_retail_markup_rule_manager,l10n.ro.retail.markup.rule manager,model_l10n_ro_retail_markup_rule,stock.group_stock_manager,crud

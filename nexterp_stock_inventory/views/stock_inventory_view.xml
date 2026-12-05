@@ -88,27 +88,27 @@
                                     <field name="quant_id" column_invisible="1" />
                                     <field
                                         name="location_id"
-                                        domain="[('id', 'in', parent.location_ids)]"
+                                        domain="[('id', 'in', parent.location_ids)] if parent.location_ids else [('usage', '=', 'internal')]"
                                         options="{'no_create': True}"
                                         readonly="quant_id"
                                     />
                                     <field
                                         name="product_id"
-                                        domain="[('id', 'in', parent.product_ids)]"
+                                        domain="[('id', 'in', parent.product_ids)] if parent.product_ids else [('is_storable', '=', True)]"
                                         options="{'no_create': True}"
                                         readonly="quant_id"
                                     />
                                     <field
                                         name="product_lot_id"
-                                        domain="[('product_id', 'in', parent.product_ids)]"
+                                        domain="[('product_id', '=', product_id)]"
                                         context="{'default_product_id': product_id}"
                                         readonly="quant_id"
                                     />
                                     <field
                                         name="standard_price"
-                                        invisible="inventory_diff_quantity &lt;= 0"
-                                        widget='monetary'
+                                        invisible="inventory_diff_quantity &lt;= 0 and inventory_quantity &lt;= quantity and not is_extra"
                                     />
+                                    <field name="is_extra" optional="show" />
                                     <field name="quantity" />
                                     <field name="product_uom_id" />
                                     <field

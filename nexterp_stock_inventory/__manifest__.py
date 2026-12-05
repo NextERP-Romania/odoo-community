@@ -5,7 +5,7 @@
 {
     "name": "NextERP - Stock Inventory",
     "summary": "Stock Inventory",
-    "version": "20.0.1.2.1",
+    "version": "20.0.1.3.0",
     "license": "AGPL-3",
     "images": ["static/description/apps_icon.png"],
     "category": "Generic Modules/Stock",
