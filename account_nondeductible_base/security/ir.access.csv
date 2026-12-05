@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_situation_user,situation user,account.nondeductible.situation,account.group_account_invoice,r,
+access_situation_manager,situation manager,account.nondeductible.situation,account.group_account_manager,crud,
+account_nondeductible_situation_comp_rule,Non deductible situation: multi-company,account.nondeductible.situation,,crud,"[('company_id', 'in', company_ids)]"
