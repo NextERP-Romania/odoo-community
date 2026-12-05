@@ -285,3 +285,20 @@ class AccountEdiXmlUBLRO(models.AbstractModel):
                     ):
                         for path, max_len in _ITEM_ADDITIONAL_PROPERTY_PATHS.items():
                             self._ro_apply_path(prop, path, max_len)
+
+    # ------------------------------------------------------------------
+    # Import
+    # ------------------------------------------------------------------
+
+    def _import_ubl_invoice_add_partner_bank_values(self, collected_values):
+        # Core collects PayeeFinancialAccount/ID text as-is, so an empty node
+        # yields None and _find_or_create_bank_account crashes on the NOT NULL
+        # acc_number constraint, aborting the whole import.
+        res = super()._import_ubl_invoice_add_partner_bank_values(collected_values)
+        partner_bank_values = collected_values["partner_bank_values"]
+        partner_bank_values["account_numbers"] = {
+            number.strip()
+            for number in partner_bank_values.get("account_numbers") or ()
+            if number and number.strip()
+        }
+        return res

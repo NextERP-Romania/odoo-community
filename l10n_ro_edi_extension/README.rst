@@ -95,6 +95,15 @@ cancelled. Issue a credit note with **Credit Note** and send it to ANAF.
 Changelog
 =========
 
+20.0.1.4.0 (2026-12-05)
+-----------------------
+
+-  Storno credit notes are uploaded as UBL invoices with negative
+   amounts, and ANAF's refusal reason is shown on the invoice.
+-  The ANAF status cron only checks recently indexed invoices.
+-  Empty IBANs in an imported e-Factura are skipped instead of aborting
+   the import.
+
 20.0.1.3.1
 ----------
 
