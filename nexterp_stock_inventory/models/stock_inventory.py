@@ -130,7 +130,9 @@ class StockInventory(models.Model):
         self.ensure_one()
         inventory = self
         inventory._check_draft()
-        lines = inventory.inventory_line_ids
+        lines = inventory.inventory_line_ids.filtered(lambda line: not line.is_extra)
+        extra_lines = inventory.inventory_line_ids - lines
+        extra_lines._check_extra_lines()
         for line in lines.filtered(lambda line: not line.quant_id):
             # quants with nothing on hand are cleaned up by the scheduler
             line.quant_id = line._get_or_create_quant(
@@ -155,12 +157,17 @@ class StockInventory(models.Model):
                 }
             )
             line._update_diff_values()
-        quants = lines.quant_id.with_context(inventory_mode=True)
+        # a surplus comes in at the price written on its line
+        prices = {line.quant_id.id: line.standard_price for line in lines}
+        quants = lines.quant_id.with_context(
+            inventory_mode=True, nexterp_inventory_prices=prices
+        )
         quants._apply_inventory()
         quants.inventory_quantity_set = False
         for line in lines:
             line.inventory_value = line.quant_id.value
             line.inventory_diff_value = line.inventory_value - line.value
+        extra_lines._apply_extra_surplus()
         inventory.state = "done"
 
     def _report_lines(self):
@@ -376,7 +383,19 @@ class StockInventoryLine(models.Model):
     inventory_quantity = fields.Float(string="Counted Quantity")
     inventory_diff_quantity = fields.Float(string="Difference", readonly=True)
     quantity = fields.Float(string="On Hand Quantity", readonly=True)
-    standard_price = fields.Float(readonly=True)
+    standard_price = fields.Float(
+        string="Price",
+        digits="Product Price",
+        help="Unit price a surplus comes in at; by default the cost of the "
+        "product. A shortage always goes out at cost.",
+    )
+    is_extra = fields.Boolean(
+        string="Extra Surplus",
+        readonly=True,
+        help="A further surplus of a product already counted on the document, "
+        "at its own price. It comes in as a separate move, on top of the count "
+        "of the product's line.",
+    )
     value = fields.Monetary(readonly=True)
     inventory_value = fields.Monetary(readonly=True)
     inventory_diff_value = fields.Monetary(
@@ -497,6 +516,65 @@ class StockInventoryLine(models.Model):
             )
         return quant
 
+    def _counted_already(self, vals):
+        return bool(
+            self.search_count(
+                [
+                    ("inventory_id", "=", vals["inventory_id"]),
+                    ("location_id", "=", vals["location_id"]),
+                    ("product_id", "=", vals["product_id"]),
+                    ("product_lot_id", "=", vals.get("product_lot_id") or False),
+                    ("is_extra", "=", False),
+                ],
+                limit=1,
+            )
+        )
+
+    def _check_extra_lines(self):
+        for line in self:
+            if line.product_id.uom_id.compare(line.inventory_quantity, 0) <= 0:
+                raise UserError(
+                    self.env._(
+                        "The extra surplus line of %(product)s needs a quantity "
+                        "found in surplus.",
+                        product=line.product_id.display_name,
+                    )
+                )
+
+    def _apply_extra_surplus(self):
+        """Bring each extra surplus in as its own move, at its own price."""
+        for line in self:
+            inventory = line.inventory_id
+            quant = line._get_or_create_quant(
+                line.location_id, line.product_id, line.product_lot_id
+            )
+            source = line.product_id.with_company(
+                inventory.company_id
+            ).property_stock_inventory
+            quant = quant.with_context(
+                nexterp_inventory_prices={quant.id: line.standard_price},
+                inventory_name=inventory.name,
+                force_period_date=inventory.accounting_date,
+            )
+            values = quant._get_inventory_move_values(
+                line.inventory_quantity, source, line.location_id
+            )
+            move = (
+                self.env["stock.move"]
+                .with_context(
+                    inventory_mode=False, force_period_date=inventory.accounting_date
+                )
+                .create(values)
+            )
+            move._action_done()
+            line.write(
+                {
+                    "quant_id": False,
+                    "inventory_value": move.value,
+                    "inventory_diff_value": move.value,
+                }
+            )
+
     @api.constrains("product_id", "product_lot_id", "inventory_quantity")
     def _check_lot_for_tracked_product(self):
         # Adjustments made straight on the quants follow Odoo's own rules.
@@ -540,6 +618,24 @@ class StockInventoryLine(models.Model):
         )
         inventories._check_draft()
         for vals in vals_list:
+            if vals.get("product_id") and "standard_price" not in vals:
+                vals["standard_price"] = (
+                    self.env["product.product"]
+                    .browse(vals["product_id"])
+                    .standard_price
+                )
+            if (
+                not vals.get("quant_id")
+                and vals.get("inventory_id")
+                and vals.get("location_id")
+                and vals.get("product_id")
+                and self._counted_already(vals)
+            ):
+                # the product is already on the document: this one is a
+                # further surplus at its own price
+                vals["is_extra"] = True
+                vals["inventory_diff_quantity"] = vals.get("inventory_quantity", 0.0)
+                continue
             if (
                 not vals.get("quant_id")
                 and vals.get("location_id")
@@ -578,7 +674,9 @@ class StockInventoryLine(models.Model):
                     )
         res = super().write(vals)
         if "inventory_quantity" in vals:
-            for line in self:
+            for line in self.filtered("is_extra"):
+                line.inventory_diff_quantity = line.inventory_quantity
+            for line in self.filtered(lambda line: not line.is_extra):
                 quant = line.quant_id.with_context(inventory_mode=True)
                 quant.inventory_quantity = line.inventory_quantity
                 line.quantity = quant.quantity

@@ -24,6 +24,8 @@ class TestStockInventory(TestStockValuationCommon):
     def setUpClass(cls):
         super().setUpClass()
         cls.Inventory = cls.env["l10n.ro.stock.inventory"]
+        # documents left by the demo data of other installed modules
+        cls.demo_inventory_ids = cls.Inventory.search([]).ids
         cls.category = cls.env["product.category"].create(
             {
                 "name": "Marfa la pret standard",
@@ -216,7 +218,9 @@ class TestStockInventory(TestStockValuationCommon):
         inventory.action_generate_inventory_lines()
         self._line_for(inventory, self.product1).inventory_quantity = 8
         inventory.action_validate_inventory()
-        self.assertEqual(self.Inventory.search_count([]), 1)
+        self.assertEqual(
+            self.Inventory.search_count([("id", "not in", self.demo_inventory_ids)]), 1
+        )
 
     # ------------------------------------------------------------------
     # Ajustarile facute pe langa document
@@ -233,7 +237,9 @@ class TestStockInventory(TestStockValuationCommon):
         )
         quant.with_context(inventory_mode=True).inventory_quantity = 7
         quant.with_context(inventory_mode=True).action_apply_inventory()
-        inventory = self.Inventory.search([], limit=1)
+        inventory = self.Inventory.search(
+            [("id", "not in", self.demo_inventory_ids)], limit=1
+        )
         self.assertTrue(inventory)
         self.assertEqual(inventory.state, "done")
         self.assertEqual(self._line_for(inventory, self.product1).quantity, 10)
@@ -248,7 +254,9 @@ class TestStockInventory(TestStockValuationCommon):
         )
         quant.with_context(inventory_mode=True).inventory_quantity = 7
         quant.with_context(inventory_mode=True).action_apply_inventory()
-        line = self.Inventory.search([], limit=1).inventory_line_ids
+        line = self.Inventory.search(
+            [("id", "not in", self.demo_inventory_ids)], limit=1
+        ).inventory_line_ids
         self.assertEqual(line.value, 100.0)
         self.assertEqual(line.inventory_value, 70.0)
         self.assertEqual(line.inventory_diff_value, -30.0)
@@ -359,7 +367,9 @@ class TestStockInventory(TestStockValuationCommon):
         self.assertTrue(quant.is_outdated)
         res = quant.with_context(inventory_mode=True).action_apply_inventory()
         self.assertEqual(res["res_model"], "stock.inventory.conflict")
-        self.assertFalse(self.Inventory.search([]))
+        self.assertFalse(
+            self.Inventory.search([("id", "not in", self.demo_inventory_ids)])
+        )
         wizard = (
             self.env["stock.inventory.conflict"]
             .with_context(**res["context"])
@@ -368,7 +378,7 @@ class TestStockInventory(TestStockValuationCommon):
         # in the UI the wizard runs in a new request, with a fresh cache
         self.env.invalidate_all()
         wizard.action_keep_counted_quantity()
-        inventories = self.Inventory.search([])
+        inventories = self.Inventory.search([("id", "not in", self.demo_inventory_ids)])
         self.assertEqual(len(inventories), 1)
         self.assertEqual(inventories.state, "done")
         self.assertEqual(quant.quantity, 7)
@@ -469,3 +479,121 @@ class TestStockInventory(TestStockValuationCommon):
         inventory.action_validate_inventory()
         self.assertEqual(line.quant_id.lot_id, lot)
         self.assertEqual(line.quant_id.quantity, 5)
+
+    # ------------------------------------------------------------------
+    # Plus de inventar la preț
+    # ------------------------------------------------------------------
+    def _fifo_product(self):
+        category = (
+            self.env["product.category"]
+            .sudo()
+            .create(
+                {
+                    "name": "Marfa FIFO",
+                    "property_cost_method": "fifo",
+                    "property_valuation": "real_time",
+                }
+            )
+        )
+        return (
+            self.env["product.product"]
+            .sudo()
+            .create(
+                {
+                    "name": "Produs FIFO",
+                    "is_storable": True,
+                    "categ_id": category.id,
+                    "standard_price": 10.0,
+                }
+            )
+        )
+
+    def _inventory_moves(self, product):
+        return self.env["stock.move"].search(
+            [("product_id", "=", product.id), ("is_inventory", "=", True)]
+        )
+
+    def test_a_surplus_comes_in_at_the_price_on_its_line(self):
+        product = self._fifo_product()
+        inventory = self._inventory()
+        line = self.env["l10n.ro.stock.inventory.line"].create(
+            {
+                "inventory_id": inventory.id,
+                "location_id": self.stock_location.id,
+                "product_id": product.id,
+                "inventory_quantity": 4,
+            }
+        )
+        self.assertEqual(line.standard_price, 10.0, "the cost by default")
+        line.standard_price = 12.5
+        inventory.action_validate_inventory()
+        move = self._inventory_moves(product)
+        self.assertEqual(move.quantity, 4)
+        self.assertAlmostEqual(move.value, 50.0)
+        self.assertAlmostEqual(line.inventory_diff_value, 50.0)
+
+    def test_an_extra_line_brings_a_further_surplus_at_its_own_price(self):
+        product = self._fifo_product()
+        Line = self.env["l10n.ro.stock.inventory.line"]
+        inventory = self._inventory()
+        first = Line.create(
+            {
+                "inventory_id": inventory.id,
+                "location_id": self.stock_location.id,
+                "product_id": product.id,
+                "inventory_quantity": 2,
+                "standard_price": 20.0,
+            }
+        )
+        extra = Line.create(
+            {
+                "inventory_id": inventory.id,
+                "location_id": self.stock_location.id,
+                "product_id": product.id,
+                "inventory_quantity": 5,
+                "standard_price": 25.0,
+            }
+        )
+        self.assertFalse(first.is_extra)
+        self.assertTrue(extra.is_extra)
+        self.assertFalse(extra.quant_id)
+        self.assertEqual(extra.inventory_diff_quantity, 5)
+        inventory.action_validate_inventory()
+        moves = self._inventory_moves(product)
+        self.assertEqual(
+            sorted((m.quantity, round(m.value, 2)) for m in moves),
+            [(2.0, 40.0), (5.0, 125.0)],
+        )
+        self.assertEqual(
+            self.env["stock.quant"]._get_available_quantity(
+                product, self.stock_location
+            ),
+            7,
+        )
+        self.assertAlmostEqual(extra.inventory_diff_value, 125.0)
+
+    def test_a_shortage_goes_out_at_cost_whatever_the_price(self):
+        product = self._fifo_product()
+        self._stock(product, 10)
+        inventory = self._inventory()
+        inventory.action_generate_inventory_lines()
+        line = self._line_for(inventory, product)
+        line.write({"inventory_quantity": 8, "standard_price": 99.0})
+        inventory.action_validate_inventory()
+        move = self._inventory_moves(product)
+        self.assertEqual(move.location_dest_id.usage, "inventory")
+        self.assertNotAlmostEqual(move.value, 198.0)
+
+    def test_an_extra_line_needs_a_quantity(self):
+        product = self._fifo_product()
+        Line = self.env["l10n.ro.stock.inventory.line"]
+        inventory = self._inventory()
+        vals = {
+            "inventory_id": inventory.id,
+            "location_id": self.stock_location.id,
+            "product_id": product.id,
+        }
+        Line.create({**vals, "inventory_quantity": 1})
+        Line.create({**vals, "inventory_quantity": 0})
+        with self.assertRaises(UserError):
+            inventory.action_validate_inventory()
