@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_retail_price_change_form_zone" model="ir.ui.view">
+        <field name="name">l10n.ro.retail.price.change.form.zone</field>
+        <field name="model">l10n.ro.retail.price.change</field>
+        <field
+            name="inherit_id"
+            ref="l10n_ro_stock_account_retail_price_change.view_retail_price_change_form"
+        />
+        <field name="arch" type="xml">
+            <field name="warehouse_id" position="after">
+                <field name="l10n_ro_retail_zone_id" />
+                <field name="l10n_ro_zone_manager_id" />
+                <field name="l10n_ro_picking_id" invisible="not l10n_ro_picking_id" />
+            </field>
+            <xpath
+                expr="//field[@name='line_ids']/list/field[@name='new_price_with_vat']"
+                position="before"
+            >
+                <field name="l10n_ro_required_price" optional="show" />
+            </xpath>
+        </field>
+    </record>
+    <record id="view_retail_price_change_search_zone" model="ir.ui.view">
+        <field name="name">l10n.ro.retail.price.change.search.zone</field>
+        <field name="model">l10n.ro.retail.price.change</field>
+        <field
+            name="inherit_id"
+            ref="l10n_ro_stock_account_retail_price_change.view_retail_price_change_search"
+        />
+        <field name="arch" type="xml">
+            <field name="warehouse_id" position="after">
+                <field name="l10n_ro_retail_zone_id" />
+                <field name="l10n_ro_picking_id" />
+                <filter
+                    name="l10n_ro_my_zones"
+                    string="My Zones"
+                    domain="[('l10n_ro_zone_manager_id', '=', uid)]"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
