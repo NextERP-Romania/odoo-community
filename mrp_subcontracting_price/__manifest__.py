@@ -1,6 +1,6 @@
 {
     "name": "Purchase Subcontracting Price",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Manufacturing",
     "summary": """
         This module allows calculating the price of subcontracted products
@@ -8,7 +8,7 @@
     """,
     "author": "NextERP Romania",
     "website": "https://www.nexterp.ro",
-    "license": "OPL-1",
+    "license": "AGPL-3",
     "images": ["static/description/apps_icon.png"],
     "depends": [
         "l10n_ro_stock_account",
