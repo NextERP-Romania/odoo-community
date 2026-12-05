@@ -137,13 +137,8 @@ class StockPicking(models.Model):
         # OVERRIDE l10n_ro_edi_stock: the base demands a delivery method (with
         # its transport company) before validating the transfer. The carrier
         # is now the eTransport Carrier field, checked when the notification
-        # is sent, so validating the goods no longer depends on it -- unless
-        # the company asked for Odoo's own check at validation.
-        to_check = self.filtered(
-            lambda p: p.company_id.l10n_ro_edi_stock_carrier_check == "validate"
-        )
-        if to_check:
-            return super(StockPicking, to_check)._l10n_ro_edi_stock_validate_carrier()
+        # is sent, so validating the goods no longer depends on it.
+        return
 
     @api.model
     def _l10n_ro_edi_stock_carrier_partner_errors(self, errors):
@@ -268,19 +263,14 @@ class StockPicking(models.Model):
         # A shop receiving three cartons it carried itself has no carrier to
         # name, and cannot validate its receipt.
         #
-        # The carrier is data the *notification* needs, so by default it is
-        # asked for when the notification is sent, where it is checked in
-        # full (see ``_l10n_ro_edi_stock_validate_data``: the partner behind
-        # it needs a VAT number, a city and a street). A company that
-        # declares everything it moves can have Odoo's own behaviour back
-        # from the settings.
+        # The carrier is data the *notification* needs: it is asked for when
+        # the notification is sent, where it is checked in full (see
+        # ``_l10n_ro_edi_stock_validate_data``: the partner behind it needs a
+        # VAT number, a city and a street).
         force_check = self.env.context.get("l10n_ro_edi_stock_validate_carrier", False)
         if force_check:
             return picking.company_id.account_fiscal_country_id.code == "RO"
-        if (
-            picking.company_id.l10n_ro_edi_stock_carrier_check != "validate"
-            and not picking.l10n_ro_edi_stock_operation_type
-        ):
+        if not picking.l10n_ro_edi_stock_operation_type:
             return False
         return super()._l10n_ro_edi_stock_validate_carrier_filter(picking)
 

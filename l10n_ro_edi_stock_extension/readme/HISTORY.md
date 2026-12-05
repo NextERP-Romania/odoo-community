@@ -1,3 +1,9 @@
+## 20.0.1.8.0 (2026-12-07)
+
+- The **Delivery Carrier Required** setting is gone, as on 19.0: the carrier
+  is never asked for when a transfer is validated, only when its eTransport
+  notification is checked or sent.
+
 ## 20.0.1.7.0 (2026-12-05)
 
 - "Check eTransport" button on transfers and batches runs every check of a send
@@ -60,9 +66,7 @@
   eTransport applies to goods of high fiscal risk above the legal thresholds,
   and the carrier is data the notification needs, so that is where it is now
   demanded, in full: no carrier means one clear error at send time instead of
-  three complaints about a transport partner that is not there. Companies that
-  declare everything they move keep Odoo's behaviour with **Delivery Carrier
-  Required = When the transfer is validated** in the eTransport settings.
+  three complaints about a transport partner that is not there.
 - The carrier stays writable on a validated transfer for as long as a
   notification can still be sent for it. Odoo locks the field once the goods
   are done, which made sense only while the carrier had to be there before
