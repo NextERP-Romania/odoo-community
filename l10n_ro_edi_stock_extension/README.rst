@@ -66,12 +66,6 @@ Configuration
 
    -  **Default eTransport Price Source**: where the values without VAT
       come from; *Automatic (by operation)* suits most companies;
-   -  **Delivery Carrier Required**: *When the notification is sent*
-      (the default) lets transfers be validated without a carrier and
-      asks for it when the notification goes to ANAF; *When the transfer
-      is validated* asks for it on every receipt and delivery. Either
-      way the carrier needs an eTransport partner with VAT number, city
-      and street;
    -  **Automatic List Sync**: tick it to match the ANAF notifications
       list with the transfers every six hours;
    -  **List Sync Days**: how many days back each synchronization looks
@@ -137,6 +131,13 @@ transfer, for one notification covering all the transfers of the batch.
 
 Changelog
 =========
+
+20.0.1.8.0 (2026-12-07)
+-----------------------
+
+-  The **Delivery Carrier Required** setting is gone, as on 19.0: the
+   carrier is never asked for when a transfer is validated, only when
+   its eTransport notification is checked or sent.
 
 20.0.1.7.0 (2026-12-05)
 -----------------------
@@ -211,9 +212,7 @@ Changelog
    legal thresholds, and the carrier is data the notification needs, so
    that is where it is now demanded, in full: no carrier means one clear
    error at send time instead of three complaints about a transport
-   partner that is not there. Companies that declare everything they
-   move keep Odoo's behaviour with **Delivery Carrier Required = When
-   the transfer is validated** in the eTransport settings.
+   partner that is not there.
 -  The carrier stays writable on a validated transfer for as long as a
    notification can still be sent for it. Odoo locks the field once the
    goods are done, which made sense only while the carrier had to be

@@ -4,11 +4,6 @@
    E-Factura**, block **eTransport additional settings**:
    - **Default eTransport Price Source**: where the values without VAT
      come from; *Automatic (by operation)* suits most companies;
-   - **Delivery Carrier Required**: *When the notification is sent* (the
-     default) lets transfers be validated without a carrier and asks for
-     it when the notification goes to ANAF; *When the transfer is
-     validated* asks for it on every receipt and delivery. Either way the
-     carrier needs an eTransport partner with VAT number, city and street;
    - **Automatic List Sync**: tick it to match the ANAF notifications list
      with the transfers every six hours;
    - **List Sync Days**: how many days back each synchronization looks
