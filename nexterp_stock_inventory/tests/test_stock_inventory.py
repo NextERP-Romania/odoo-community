@@ -249,6 +249,37 @@ class TestStockInventory(TestStockValuationCommon):
         self.assertEqual(line.inventory_value, 70.0)
         self.assertEqual(line.inventory_diff_value, -30.0)
 
+    def test_an_inventory_user_can_apply_a_count(self):
+        """The value of a quant is kept for the inventory administrators, but
+        a user with inventory rights only must still be able to apply what
+        they counted: the document reads the value for them."""
+        self._stock(self.product1, 10)
+        user = self.env["res.users"].create(
+            {
+                "name": "Stock user",
+                "login": "nexterp_stock_inventory_user",
+                "group_ids": [(6, 0, [self.env.ref("stock.group_stock_user").id])],
+            }
+        )
+        quant = (
+            self.env["stock.quant"]
+            .with_user(user)
+            .with_context(inventory_mode=True)
+            .search(
+                [
+                    ("product_id", "=", self.product1.id),
+                    ("location_id", "=", self.stock_location.id),
+                ]
+            )
+        )
+        quant.inventory_quantity = 7
+        quant.action_apply_inventory()
+        line = self.Inventory.search([], limit=1).inventory_line_ids
+        self.assertEqual(line.quantity, 10)
+        self.assertEqual(line.value, 100.0)
+        self.assertEqual(line.inventory_value, 70.0)
+        self.assertEqual(self.product1.qty_available, 7)
+
     # ------------------------------------------------------------------
     # Documentul validat ramane cum a fost validat
     # ------------------------------------------------------------------

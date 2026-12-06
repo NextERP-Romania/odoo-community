@@ -110,7 +110,7 @@ class StockInventory(models.Model):
             quant.inventory_diff_quantity = quant.inventory_quantity - quant.quantity
             line.write(
                 {
-                    "value": quant.value,
+                    "value": quant._nexterp_book_value(),
                     "quantity": quant.quantity,
                     "inventory_diff_quantity": line.inventory_quantity - quant.quantity,
                 }
@@ -123,7 +123,7 @@ class StockInventory(models.Model):
         quants._apply_inventory()
         quants.inventory_quantity_set = False
         for line in lines:
-            line.inventory_value = line.quant_id.value
+            line.inventory_value = line.quant_id._nexterp_book_value()
             line.inventory_diff_value = line.inventory_value - line.value
         extra_lines._apply_extra_surplus()
         inventory.state = "done"
@@ -187,7 +187,7 @@ class StockInventory(models.Model):
         for line in inventory.inventory_line_ids:
             line.write(
                 {
-                    "value": line.quant_id.value,
+                    "value": line.quant_id._nexterp_book_value(),
                     "quantity": line.quant_id.quantity,
                     "inventory_diff_quantity": line.inventory_quantity
                     - line.quant_id.quantity,
@@ -207,7 +207,7 @@ class StockInventory(models.Model):
                     "product_id": quant.product_id.id,
                     "product_lot_id": quant.lot_id.id,
                     "quant_id": quant.id,
-                    "value": quant.value,
+                    "value": quant._nexterp_book_value(),
                     "inventory_quantity": quant.inventory_quantity,
                     "inventory_diff_quantity": quant.inventory_diff_quantity,
                     "quantity": quant.quantity,
