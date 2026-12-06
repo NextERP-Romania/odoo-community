@@ -152,6 +152,7 @@ msgstr "ID"
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__inventory_id
+#: model:ir.ui.menu,name:nexterp_stock_inventory.menu_inventory_report_root
 #: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.inventory_stock_line_search_view
 msgid "Inventory"
 msgstr "Inventar"
