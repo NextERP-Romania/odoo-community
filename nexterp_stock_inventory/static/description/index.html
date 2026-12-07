@@ -20,7 +20,7 @@
         <h1 class="mb-2" style="font-weight: 700;">NextERP - Stock Inventory</h1>
         <p class="lead text-muted mb-3">Stock Inventory</p>
         <div>
-          <span class="badge badge-pill text-white mr-2" style="background-color: #e11d48; padding: 6px 14px; font-size: 13px;">v 19.0.1.1.1</span>
+          <span class="badge badge-pill text-white mr-2" style="background-color: #e11d48; padding: 6px 14px; font-size: 13px;">v 19.0.1.2.2</span>
 <span class="badge badge-pill badge-light mr-2 border" style="padding: 6px 14px; font-size: 13px;">Generic Modules/Stock</span><span class="badge badge-pill badge-light border" style="padding: 6px 14px; font-size: 13px;">AGPL-3</span>        </div>
       </div>
     </div>
@@ -178,7 +178,24 @@ Adjustments History</strong>.</li>
 
     <div class="tab-pane fade" id="nx-panel-versions" role="tabpanel" aria-labelledby="nx-tab-versions">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Versions</h2>
-      <h2>19.0.1.1.1 (2026-11-28)</h2>
+      <h2>19.0.1.2.0 (2026-12-04)</h2>
+<ul>
+<li>
+<p>A surplus comes in at the price written on its line (by default the cost of
+the product), for FIFO and average cost products; a shortage still goes out
+at cost.</p>
+</li>
+<li>
+<p>A product already counted on the document can get extra lines, each a
+further surplus at its own price, brought in as a separate move.</p>
+</li>
+<li>
+<p>Inventory lines: without locations or products on the inventory, any internal
+location and any storable product can be picked on a line; the lot is filtered
+on the product of the line.</p>
+</li>
+</ul>
+<h2>19.0.1.1.1 (2026-11-28)</h2>
 <ul>
 <li>Apps listing: English description, configuration and usage, new icon and cover.</li>
 </ul>

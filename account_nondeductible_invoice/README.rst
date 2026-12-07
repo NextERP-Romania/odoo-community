@@ -29,6 +29,72 @@ when its period is closed.
 .. contents::
    :local:
 
+Use Cases / Context
+===================
+
+Key features
+============
+
+-  **Per-line non-deductible situation** — select a non-deductible
+   situation on individual vendor bill, refund, or receipt lines without
+   altering the main booking.
+-  **Automatic adjustment entry on posting** — when the bill is
+   confirmed, a companion journal entry swaps standard taxes for
+   non-deductible taxes and moves the expense to its non-deductible
+   account.
+-  **Draft reversal** — resetting a bill to draft cancels the adjustment
+   entry, or reverses it automatically when the period is already
+   closed.
+-  **Smart warning on the bill** — ``nondeductible_warning`` field
+   surfaces configuration issues directly in the bill form before
+   posting.
+-  **Linked entry smart button** — ``nondeductible_move_ids`` /
+   ``nondeductible_move_count`` provide a one-click view of all
+   adjustment entries generated from a bill.
+-  **Built on ``account_nondeductible_base``** — reuses the shared
+   ``account.nondeductible.mixin`` and situation model, ensuring
+   consistency with other non-deductible modules in the suite.
+
+Configuration
+=============
+
+Configuration
+=============
+
+After installing ``account_nondeductible_invoice`` (which requires
+``account_nondeductible_base``), configure Non Deductible Situations
+before using the feature on vendor bills.
+
+1. Create Non Deductible Situations
+-----------------------------------
+
+Go to **Accounting → Configuration → Non Deductible Situations** and
+create one record per situation. For each situation set:
+
++--------------------------------+------------------------------------+
+| Field                          | Description                        |
++================================+====================================+
+| **Adjustment Journal**         | The journal where the              |
+|                                | non-deductible adjustment entry    |
+|                                | will be posted.                    |
++--------------------------------+------------------------------------+
+| **Non Deductible VAT Account** | The account to receive the         |
+|                                | non-deductible tax portion (e.g. a |
+|                                | dedicated expense or VAT           |
+|                                | correction account).               |
++--------------------------------+------------------------------------+
+| **Non Deductible Taxes**       | Tax(es) that replace the standard  |
+|                                | deductible taxes in the adjustment |
+|                                | entry.                             |
++--------------------------------+------------------------------------+
+
+2. Assign Situations to Bill Lines
+----------------------------------
+
+No further global configuration is required. The **Non Deductible**
+column is available directly on each vendor bill/refund/receipt line and
+is selected per document.
+
 Usage
 =====
 
@@ -38,6 +104,17 @@ Usage
 2. On a vendor bill line, choose the situation in the *Non Deductible*
    column.
 3. Post the bill: the adjustment entry is linked to the bill.
+
+Changelog
+=========
+
+Changelog
+=========
+
+19.0.1.0.0 (2026-12-07)
+-----------------------
+
+-  *Changelog tracking starts at this release.*
 
 Bug Tracker
 ===========

@@ -30,6 +30,89 @@ other way.
 .. contents::
    :local:
 
+Use Cases / Context
+===================
+
+Key features
+============
+
+-  **Non-deductible VAT correction on stock exits** — automatically
+   posts an adjustment entry that swaps deducted purchase VAT for
+   non-deductible taxes when goods leave stock as an expense.
+-  **Three assignment levels** — set the non-deductible situation on the
+   entire transfer (``stock.picking``), on individual stock moves, or on
+   counted quantities in an inventory adjustment (``stock.quant``).
+-  **Inventory loss support** — purpose-built for scenarios such as
+   unattributable inventory losses or consumption for non-deductible
+   purposes.
+-  **Return-aware** — a return of a non-deductible exit automatically
+   reverses the adjustment entry.
+-  **Perpetual valuation only** — applies exclusively to products using
+   automated (perpetual) costing, keeping FIFO/Average cost books
+   consistent.
+-  **Integrates with ``account_nondeductible_base``** — reuses centrally
+   defined situations (journal + fiscal position + non-deductible
+   account), so the same setup drives both invoice-level and stock-level
+   non-deductible handling.
+
+Configuration
+=============
+
+Configuration
+=============
+
+After installing ``account_nondeductible_stock``, configure the
+non-deductible situations used for stock exits.
+
+1. Set up a Non-Deductible Situation
+------------------------------------
+
+Go to **Accounting → Configuration → Non-Deductible Situations**
+(provided by ``account_nondeductible_base``) and for each situation set:
+
++----------------------------+----------------------------------------+
+| Field                      | What to set                            |
++============================+========================================+
+| **Adjustment Journal**     | The journal where the VAT/expense      |
+|                            | adjustment entries will be posted      |
++----------------------------+----------------------------------------+
+| **Fiscal Position**        | A fiscal position mapping purchase     |
+|                            | taxes to their non-deductible          |
+|                            | equivalents                            |
++----------------------------+----------------------------------------+
+| **Non-Deductible Account** | The account to which the               |
+|                            | non-deductible portion of the expense  |
+|                            | is rerouted                            |
++----------------------------+----------------------------------------+
+
+2. Assign the Situation on Stock Operations
+-------------------------------------------
+
+You can assign a ``nondeductible_situation_id`` at three levels:
+
+-  **Transfer level** (*Inventory → Operations → Transfers*): open a
+   transfer form and set the **Non Deductible Situation** field. The
+   situation propagates automatically to all stock moves of that
+   transfer.
+-  **Stock Move level**: set the situation directly on an individual
+   move inside a transfer if only some lines are affected.
+-  **Inventory Adjustment level** (*Inventory → Operations → Physical
+   Inventory*): set the **Non Deductible Situation** on a counted
+   quantity line before applying the adjustment.
+
+3. Validate
+-----------
+
+Validate the transfer or apply the inventory adjustment as usual. Odoo
+books the standard perpetual-valuation entry and then posts an
+additional adjustment entry in the situation's journal, correcting the
+deducted VAT and re-routing the expense to the non-deductible account.
+
+   **Note**: Only exits to a location that carries a valuation account
+   (e.g. an *inventory loss* location) and their returns are affected.
+   Products must use **perpetual (automated) costing** for the
+   adjustment to trigger.
+
 Usage
 =====
 
@@ -42,6 +125,17 @@ Usage
 Only the exits to a location with a valuation account (e.g. inventory
 loss) and their returns are affected, for the products with a perpetual
 valuation.
+
+Changelog
+=========
+
+Changelog
+=========
+
+19.0.1.0.0 (2026-12-07)
+-----------------------
+
+-  *Changelog tracking starts at this release.*
 
 Bug Tracker
 ===========

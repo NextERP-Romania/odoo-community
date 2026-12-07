@@ -5,6 +5,7 @@
     "version": "19.0.1.0.0",
     "category": "Accounting/Accounting",
     "license": "LGPL-3",
+    "images": ["static/description/apps_icon.png"],
     "summary": "Non deductible situations: tax and account mapping, "
     "non deductible VAT and expense percent, monthly cap",
     "author": "NextERP Romania, Odoo Community Association (OCA)",
