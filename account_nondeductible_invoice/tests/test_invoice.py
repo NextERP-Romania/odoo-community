@@ -210,3 +210,10 @@ class TestInvoice(AccountTestInvoicingCommon):
         bill = self._bill(self.car)
         bill.invoice_line_ids.tax_ids = other_tax
         self.assertIn(other_tax.display_name, bill.nondeductible_warning)
+
+    def test_no_warning_without_situation(self):
+        """A bill without any non deductible situation shows no warning
+        (not the text of an empty situation recordset)."""
+        bill = self._bill()
+        self.assertFalse(bill.invoice_line_ids.nondeductible_warning)
+        self.assertFalse(bill.nondeductible_warning)
