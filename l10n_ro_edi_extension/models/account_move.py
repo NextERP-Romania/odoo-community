@@ -441,9 +441,17 @@ class AccountMove(models.Model):
             )
             if not invoices:
                 continue
-            try:
-                invoices._l10n_ro_edi_fetch_invoice_sent_documents()
-            except UserError as e:
-                _logger.warning(
-                    "ANAF status fetch failed for company %s: %s", company.id, e
-                )
+            # Fetch per invoice: a failure on one invoice (e.g. the KeyError
+            # raised by l10n_ro_edi when the SPV answer download fails) must not
+            # stop the status fetch for the other invoices and companies.
+            for invoice in invoices:
+                try:
+                    with self.env.cr.savepoint():
+                        invoice._l10n_ro_edi_fetch_invoice_sent_documents()
+                except (UserError, KeyError) as e:
+                    _logger.warning(
+                        "ANAF status fetch failed for invoice %s (company %s): %r",
+                        invoice.id,
+                        company.id,
+                        e,
+                    )
