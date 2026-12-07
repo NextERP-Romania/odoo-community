@@ -9,6 +9,11 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.fields import Domain
 
+from odoo.addons.l10n_ro_edi.models.utils import (
+    _request_ciusro_download_answer,
+    _request_ciusro_fetch_status,
+)
+
 from .utils import (
     _request_ciusro_synchronize_invoices,
     _request_ciusro_upload,
@@ -409,6 +414,105 @@ class AccountMove(models.Model):
             )
             batch_wizard = batch_model.create({"move_ids": to_send_invoices.ids})
             batch_wizard.action_send_and_print()
+
+    def _l10n_ro_edi_fetch_invoice_sent_documents(self):
+        """Override of l10n_ro_edi to fix the SPV download error message.
+
+        Upstream reads ``result["error"]`` instead of ``download_data["error"]``
+        when the answer download fails, raising KeyError and aborting the
+        status fetch for every invoice.
+        """
+        session = requests.Session()
+        invoices_to_fetch = self.filtered(
+            lambda inv: inv.l10n_ro_edi_state == "invoice_sent"
+        )
+        documents_to_create = []
+        document_ids_to_delete = []
+
+        for invoice in invoices_to_fetch:
+            self.env["res.company"]._with_locked_records(invoice)
+            result = _request_ciusro_fetch_status(
+                company=invoice.company_id,
+                key_loading=invoice.l10n_ro_edi_index,
+                session=session,
+            )
+            # SPV is still processing the XML (no answer yet); do nothing
+            if not result:
+                invoice.message_post(
+                    body=self.env._(
+                        "SPV has not finished processing the invoice, try again later."
+                    )
+                )
+                continue
+
+            if "error" in result:  # Fetch error
+                invoice.message_post(
+                    body=self.env._(
+                        "Error when trying to fetch the E-Factura status from the SPV: %s",  # noqa: E501
+                        result["error"],
+                    )
+                )
+                continue
+
+            # SPV finished the validation and sent `key_download`, a key to
+            # obtain the signature and, if refused, the reason why.
+            download_data = _request_ciusro_download_answer(
+                company=invoice.company_id,
+                key_download=result["key_download"],
+                session=session,
+            )
+            if "error" in download_data:  # Fetch error
+                invoice.message_post(
+                    body=self.env._(
+                        "Error when trying to download the E-Factura data from the SPV: %s",  # noqa: E501
+                        download_data["error"],
+                    )
+                )
+                continue
+
+            document_data = {
+                "invoice_id": invoice.id,
+                "key_download": result["key_download"],
+                "key_signature": download_data["signature"]["key_signature"],
+                "key_certificate": download_data["signature"]["key_certificate"],
+                "attachment": base64.b64encode(
+                    download_data["signature"]["attachment_raw"]
+                ),
+            }
+            if result["state_status"] == "nok":  # Invoice refused
+                error_message = download_data["invoice"]["error"].replace("\t", "")
+                invoice.message_post(
+                    body=self.env._(
+                        "This invoice was refused by the SPV for the following reason: %s",  # noqa: E501
+                        error_message,
+                    )
+                )
+
+                # On SPV refusal the user can resend without resetting to draft,
+                # so detach it to force a fresh XML build on the next send.
+                invoice._detach_attachments()
+                document_ids_to_delete += invoice.l10n_ro_edi_document_ids.filtered(
+                    lambda doc: doc.state == "invoice_sent"
+                ).ids
+                document_data.update(
+                    {
+                        "state": "invoice_refused",
+                        "message": error_message,
+                    }
+                )
+            else:  # Invoice accepted
+                invoice.message_post(
+                    body=self.env._("This invoice has been accepted by the SPV.")
+                )
+                document_ids_to_delete += invoice.l10n_ro_edi_document_ids.ids
+                document_data["state"] = "invoice_validated"
+
+            documents_to_create.append(document_data)
+
+        self.env["l10n_ro_edi.document"].sudo().browse(document_ids_to_delete).unlink()
+        self.env["l10n_ro_edi.document"].sudo().create(documents_to_create)
+        if self._can_commit():
+            self.env.cr.commit()  # pylint: disable=invalid-commit
 
     @api.model
     def _l10n_ro_edi_fetch_invoice_status_cron(self):
