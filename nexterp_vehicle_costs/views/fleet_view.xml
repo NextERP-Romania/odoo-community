@@ -7,17 +7,8 @@
         <field name="arch" type="xml">
             <field name="horsepower_tax" position="after">
                 <field name="owner_id" />
-                <field name="not_deductible" string="Not Deductible" />
-                <!-- <field name="non_deductible_percent" string="Non Deductible Percent" /> -->
-                <field
-                    name="l10n_ro_nondeductible_percent"
-                    string="Non Deductible Percent"
-                />
-                <field
-                    name="tax_non_deductible"
-                    invisible="not_deductible == False"
-                    domain="[('l10n_ro_is_nondeductible','=',True)]"
-                />
+                <field name="nondeductible_situation_id" />
+                <field name="not_deductible" invisible="1" />
             </field>
         </field>
     </record>

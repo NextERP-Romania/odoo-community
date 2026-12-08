@@ -17,14 +17,24 @@ class FleetVehicle(models.Model):
     _inherit = "fleet.vehicle"
 
     owner_id = fields.Many2one("res.partner", index=True)
-    not_deductible = fields.Boolean()
-    # non_deductible_percent = fields.Float()
-    l10n_ro_nondeductible_percent = fields.Selection(
-        [("0", "Deductible"), ("50", "50% Nondeductible"), ("100", "Nondeductible")],
-        string="Romania - Non Deductible Percent",
-        default="0",
+    nondeductible_situation_id = fields.Many2one(
+        "account.nondeductible.situation",
+        string="Non Deductible Situation",
+        check_company=True,
+        help="Situation of the goods the vehicle consumes, e.g. a car with "
+        "mixed use whose VAT is 50% non deductible. The goods issued to the "
+        "vehicle take it, and their non deductible VAT and expense are "
+        "booked when the transfer is validated. Empty: fully deductible.",
     )
-    tax_non_deductible = fields.Many2one("account.tax", "Tax NonDeductible")
+    not_deductible = fields.Boolean(
+        compute="_compute_not_deductible",
+        store=True,
+    )
+
+    @api.depends("nondeductible_situation_id")
+    def _compute_not_deductible(self):
+        for vehicle in self:
+            vehicle.not_deductible = bool(vehicle.nondeductible_situation_id)
 
     def return_action_to_open(self):
         """This opens the xml view specified in xml_id for the current vehicle"""

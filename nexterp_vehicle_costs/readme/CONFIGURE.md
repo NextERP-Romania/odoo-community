@@ -2,9 +2,9 @@
 
 1. Go to **Fleet > Fleet > Fleet** and open a vehicle.
 2. Set the **Owner** of the vehicle.
-3. If VAT on what the vehicle consumes is not fully deductible, tick
-   **Not Deductible**, choose the **Non Deductible Percent** and the
-   non-deductible tax to apply.
+3. If VAT on what the vehicle consumes is not fully deductible, choose its
+   **Non Deductible Situation**, for example a car with mixed use. Leave
+   it empty for a fully deductible vehicle.
 4. Save.
 
 ## Service types

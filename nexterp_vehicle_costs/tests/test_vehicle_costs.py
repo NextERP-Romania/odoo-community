@@ -5,7 +5,7 @@
 
 A goods issue to a vehicle is a vehicle cost: refuelling goes to the fuel
 log, anything else to repairs. The cost also drags along the vehicle's
-non-deductible VAT share, which is what Romanian law asks for.
+non deductible situation, which is what Romanian law asks for.
 """
 
 from datetime import date
@@ -96,43 +96,58 @@ class TestVehicleServiceType(FleetCommon):
 
 @tagged("post_install", "-at_install")
 class TestVehicleNonDeductible(FleetCommon):
-    """The vehicle's non-deductible VAT share reaches the goods issue."""
+    """The vehicle's non deductible situation reaches the goods issued to it."""
 
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.tax = cls.env["account.tax"].create(
-            {"name": "TVA nedeductibil", "amount": 19.0}
-        )
-        cls.vehicle = cls._vehicle(
-            not_deductible=True,
-            l10n_ro_nondeductible_percent="50",
-            tax_non_deductible=cls.tax.id,
-        )
+        Situation = cls.env["account.nondeductible.situation"]
+        cls.car_mixed = Situation.create({"name": "Car with mixed use"})
+        cls.personal = Situation.create({"name": "Personal use"})
+        cls.vehicle = cls._vehicle(nondeductible_situation_id=cls.car_mixed.id)
         cls.env["fleet.service.type"].create({"name": "Reparare", "category": "parts"})
         cls.product = cls.env["product.product"].create(
             {"name": "Motorina", "is_storable": True}
         )
 
-    def test_the_vehicle_carries_its_own_share(self):
-        self.assertEqual(self.vehicle.l10n_ro_nondeductible_percent, "50")
-        self.assertEqual(self.vehicle.tax_non_deductible, self.tax)
+    def test_a_vehicle_with_a_situation_is_not_deductible(self):
+        self.assertTrue(self.vehicle.not_deductible)
 
     def test_a_vehicle_is_fully_deductible_until_told_otherwise(self):
         other = self._vehicle()
-        self.assertEqual(other.l10n_ro_nondeductible_percent, "0")
+        self.assertFalse(other.nondeductible_situation_id)
         self.assertFalse(other.not_deductible)
 
-    def test_picking_the_vehicle_on_a_move_brings_its_share_along(self):
+    def test_the_move_takes_the_situation_of_its_vehicle(self):
         move = self._move(self.vehicle)
-        move._onchange_fleet_service_type_id()
-        self.assertEqual(move.l10n_ro_nondeductible_tax_id, self.tax)
-        self.assertEqual(move.l10n_ro_nondeductible_percent, "50")
+        self.assertEqual(move.nondeductible_situation_id, self.car_mixed)
+
+    def test_the_vehicle_comes_before_the_transfer(self):
+        picking = self.env["stock.picking"].create(
+            {
+                "picking_type_id": self.env.ref("stock.picking_type_out").id,
+                "nondeductible_situation_id": self.personal.id,
+            }
+        )
+        move = self.env["stock.move"].create(
+            dict(self._move_vals(self.vehicle), picking_id=picking.id)
+        )
+        self.assertEqual(move.nondeductible_situation_id, self.car_mixed)
+        deductible = self.env["stock.move"].create(
+            dict(self._move_vals(self._vehicle()), picking_id=picking.id)
+        )
+        self.assertEqual(deductible.nondeductible_situation_id, self.personal)
 
     def test_a_deductible_vehicle_leaves_the_move_alone(self):
         move = self._move(self._vehicle())
-        move._onchange_fleet_service_type_id()
-        self.assertFalse(move.l10n_ro_nondeductible_tax_id)
+        self.assertFalse(move.nondeductible_situation_id)
+
+    def test_a_later_change_on_the_vehicle_leaves_the_moves_alone(self):
+        move = self._move(self.vehicle)
+        self.assertEqual(move.nondeductible_situation_id, self.car_mixed)
+        self.vehicle.nondeductible_situation_id = self.personal
+        self.env.flush_all()
+        self.assertEqual(move.nondeductible_situation_id, self.car_mixed)
 
 
 @tagged("post_install", "-at_install")
