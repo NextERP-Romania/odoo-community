@@ -5,9 +5,9 @@
 
 {
     "name": "NextERP - Vehicle Cost Management",
-    "version": "19.0.1.1.2",
+    "version": "19.0.2.0.0",
     "category": "Managing vehicles and contracts",
-    "depends": ["account_fleet", "l10n_ro_nondeductible_vat"],
+    "depends": ["account_fleet", "account_nondeductible_stock"],
     "summary": "Manage vehicle costs, add categories for fuel and part, etc.",
     "data": [
         "security/ir.model.access.csv",

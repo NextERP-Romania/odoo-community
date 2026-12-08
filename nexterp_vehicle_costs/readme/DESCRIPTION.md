@@ -12,8 +12,8 @@ bills and from the stock issued to the vehicles.
 - Costs booked from stock follow their move and cannot be edited or
   deleted by hand.
 - **Owner** on the vehicle, carried to every service and contract cost.
-- Romanian non-deductible VAT per vehicle: a percentage and a tax applied
-  to the goods it consumes.
+- Non-deductible situation per vehicle, taken by the goods it consumes:
+  their non-deductible VAT and expense are booked on validation.
 - **Costs Log** report, in pivot and list, per vehicle, type and date.
 - Fuel and parts service type categories, with a ready-made refuelling
   service type.

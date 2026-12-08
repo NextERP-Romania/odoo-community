@@ -28,13 +28,17 @@ class StockMove(models.Model):
         store=True,
     )
 
-    @api.onchange("vehicle_id")
-    def _onchange_fleet_service_type_id(self):
-        if self.vehicle_id.tax_non_deductible:
-            self.l10n_ro_nondeductible_tax_id = self.vehicle_id.tax_non_deductible
-            self.l10n_ro_nondeductible_percent = (
-                self.vehicle_id.l10n_ro_nondeductible_percent
-            )
+    @api.depends("vehicle_id")
+    def _compute_nondeductible_situation_id(self):
+        """The goods issued to a vehicle take its non deductible situation,
+        before the one of the transfer. Taken when the vehicle is chosen: a
+        later change of the vehicle's situation leaves the moves as they are."""
+        res = super()._compute_nondeductible_situation_id()
+        for move in self:
+            situation = move.vehicle_id.nondeductible_situation_id
+            if situation and situation.company_id == move.company_id:
+                move.nondeductible_situation_id = situation
+        return res
 
     @api.depends("refuel", "vehicle_id")
     def _compute_fleet_service_type_id(self):
@@ -157,19 +161,6 @@ class StockMove(models.Model):
         model.create(sub_cost)
 
     def _action_done(self, cancel_backorder=False):
-        for move in self:
-            if (
-                move.l10n_ro_nondeductible_usage
-                and move.vehicle_id.not_deductible
-                and not move.l10n_ro_nondeductible_tax_id
-            ):
-                if move.vehicle_id.l10n_ro_nondeductible_percent:
-                    move.l10n_ro_nondeductible_percent = (
-                        move.vehicle_id.l10n_ro_nondeductible_percent
-                    )
-                    move.l10n_ro_nondeductible_tax_id = (
-                        move.vehicle_id.tax_non_deductible
-                    )
         res = super()._action_done(cancel_backorder=cancel_backorder)
         for move in res:
             # Whoever validates a transfer is not necessarily a fleet user: the
