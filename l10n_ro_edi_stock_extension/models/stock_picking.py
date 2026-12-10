@@ -93,6 +93,9 @@ class StockPicking(models.Model):
         comodel_name="l10n.ro.edi.stock.document.line",
         inverse_name="picking_id",
         string="Transport Documents",
+        # a salesman opens the delivery of his order without the stock rights
+        # these lines are kept under
+        groups="stock.group_stock_user",
     )
 
     # Previous notifications for operations 60/70
@@ -100,6 +103,9 @@ class StockPicking(models.Model):
         comodel_name="l10n.ro.edi.stock.previous.notification",
         inverse_name="picking_id",
         string="Previous Notifications",
+        # a salesman opens the delivery of his order without the stock rights
+        # these lines are kept under
+        groups="stock.group_stock_user",
     )
 
     l10n_ro_edi_stock_post_outage = fields.Boolean(

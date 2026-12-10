@@ -1,3 +1,8 @@
+## 19.0.1.8.5
+
+- The transport documents and previous notifications of a transfer are shown
+  only to stock users: a salesman can open the delivery of his order again.
+
 ## 19.0.1.8.4
 
 - Apps listing: English description, configuration and usage, new icon and cover.
