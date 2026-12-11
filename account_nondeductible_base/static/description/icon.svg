@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E31E24"/>
+      <stop offset="55%" stop-color="#CC0C54"/>
+      <stop offset="100%" stop-color="#A81884"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="url(#bg)"/>
+
+  <!-- decorative blobs, still readable at small sizes -->
+  <circle cx="222" cy="52" r="58" fill="#ffffff" opacity="0.10"/>
+  <circle cx="36" cy="226" r="40" fill="#ffffff" opacity="0.07"/>
+
+  <!-- a tax, and the part of it that cannot be deducted, set apart -->
+  <circle cx="128" cy="128" r="80" fill="none" stroke="#ffffff" stroke-width="12"/>
+  <path d="M128 128V48A80 80 0 0 1 203 101Z" fill="#ffffff"/>
+  <path d="M96 160l64-64" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="98" cy="104" r="11" fill="#ffffff"/>
+  <circle cx="158" cy="156" r="11" fill="#ffffff"/>
+</svg>

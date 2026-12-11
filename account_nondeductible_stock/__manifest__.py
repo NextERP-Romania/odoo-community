@@ -2,9 +2,10 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 {
     "name": "Account Non Deductible Stock",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting/Accounting",
     "license": "LGPL-3",
+    "images": ["static/description/apps_icon.png"],
     "summary": "Non deductible situation on the stock exits: inventory losses, "
     "consumption for non deductible purposes",
     "author": "NextERP Romania, Odoo Community Association (OCA)",
