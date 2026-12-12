@@ -126,11 +126,26 @@ class AccountMove(models.Model):
             self.env.cr.commit()  # pylint: disable=invalid-commit
 
     @api.model
+    def _l10n_ro_edi_normalize_vat(self, vat):
+        """VAT number without spaces and without the "RO" prefix."""
+        vat = (vat or "").replace(" ", "").upper()
+        return vat[2:] if vat.startswith("RO") else vat
+
+    @api.model
+    def _l10n_ro_edi_vat_variants(self, vat):
+        """The VAT number as a partner may hold it: with or without "RO"."""
+        vat = self._l10n_ro_edi_normalize_vat(vat)
+        return [vat, "RO" + vat] if vat else []
+
+    @api.model
     def _l10n_ro_edi_process_bill_messages(self, received_bills_messages):
         """Create bill received on the SPV, it it does not already exists."""
         # Search potential similar bills: similar bills either:
-        # - have an index that is present in the message data or,
-        # - the same amount and seller VAT, and optionally the same bill date
+        # - have an index that is present in the message data (whatever their
+        #   e-Factura state: bills brought over from older versions carry the
+        #   index but no e-Factura document) or,
+        # - the same amount and seller VAT, and optionally the same bill date;
+        #   the VAT is compared with and without the "RO" prefix
         domain = (
             Domain("company_id", "=", self.env.company.id)
             & Domain("move_type", "in", self.get_purchase_types())
@@ -147,8 +162,10 @@ class AccountMove(models.Model):
                             )
                             & Domain(
                                 "commercial_partner_id.vat",
-                                "=",
-                                message["answer"]["invoice"]["seller_vat"],
+                                "in",
+                                self._l10n_ro_edi_vat_variants(
+                                    message["answer"]["invoice"]["seller_vat"]
+                                ),
                             )
                             & Domain(
                                 "invoice_date",
@@ -169,7 +186,7 @@ class AccountMove(models.Model):
                             for message in received_bills_messages
                         ],
                     )
-                    & Domain("l10n_ro_edi_state", "=", "invoice_validated")
+                    & Domain("state", "!=", "cancel")
                 )
             )
         )
@@ -179,7 +196,11 @@ class AccountMove(models.Model):
             "l10n_ro_edi_index"
         )
         non_indexed_similar_bills_dict = {
-            (bill.commercial_partner_id.vat, bill.amount_total, bill.invoice_date): bill
+            (
+                self._l10n_ro_edi_normalize_vat(bill.commercial_partner_id.vat),
+                bill.amount_total,
+                bill.invoice_date,
+            ): bill
             for bill in similar_bills
             if not bill.l10n_ro_edi_index
         }
@@ -196,7 +217,9 @@ class AccountMove(models.Model):
             # Create new bills if they don't already exist, else update their content
             bill = non_indexed_similar_bills_dict.get(
                 (
-                    message["answer"]["invoice"]["seller_vat"],
+                    self._l10n_ro_edi_normalize_vat(
+                        message["answer"]["invoice"]["seller_vat"]
+                    ),
                     float(message["answer"]["invoice"]["amount_total"]),
                     message["answer"]["invoice"]["date"],
                 )
@@ -204,7 +227,9 @@ class AccountMove(models.Model):
             if not bill:
                 bill = non_indexed_similar_bills_dict.get(
                     (
-                        message["answer"]["invoice"]["seller_vat"],
+                        self._l10n_ro_edi_normalize_vat(
+                            message["answer"]["invoice"]["seller_vat"]
+                        ),
                         float(message["answer"]["invoice"]["amount_total"]),
                         False,
                     )
