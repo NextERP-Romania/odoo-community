@@ -158,37 +158,101 @@ Fill in the following fields on ``account.nondeductible.situation``:
 | **Fiscal Position**              | The position created in step 2   |
 | (``fiscal_position_id``)         |                                  |
 +----------------------------------+----------------------------------+
-| **Adjustment Journal**           | Journal for the non-deductible   |
-| (``journal_id``)                 | adjustment entries. Leave empty  |
-|                                  | to skip the adjustment entry.    |
+
+The form has three independent sections: what happens to the **VAT**,
+what is deductible for the **profit tax**, and what is **booked**. Each
+can be set without the others, e.g. VAT not deductible with a deductible
+expense.
+
+**VAT**
+
 +----------------------------------+----------------------------------+
-| **Adjust VAT** (``adjust_vat``)  | Tick to swap regular taxes for   |
-|                                  | non-deductible taxes in the      |
-|                                  | adjustment entry                 |
+| Field                            | Description                      |
++==================================+==================================+
+| **VAT** (``vat_treatment``)      | *Deductible*: the VAT is not     |
+|                                  | changed. *Non Deductible*: the   |
+|                                  | regular taxes are swapped for    |
+|                                  | the non deductible taxes of the  |
+|                                  | tax mapping. *Collected Through  |
+|                                  | A Self-Invoice*: goods or        |
+|                                  | services given away above the    |
+|                                  | legal threshold.                 |
 +----------------------------------+----------------------------------+
-| **Issue A Self-Invoice**         | Tick instead of *Adjust VAT* for |
-| (``self_invoice``)               | goods/services given away above  |
-|                                  | the legal threshold              |
-+----------------------------------+----------------------------------+
-| **Self-Invoice Journal**         | Sales journal used for the       |
-| (``self_invoice_journal_id``)    | self-invoice (only when *Issue A |
-|                                  | Self-Invoice* is ticked)         |
+| **Self-Invoice Journal**         | Sales journal of the             |
+| (``self_invoice_journal_id``)    | self-invoice                     |
 +----------------------------------+----------------------------------+
 | **Self-Invoice Income Account**  | Income account reversed by the   |
 | (``self_invoice_account_id``)    | closing entry (e.g. *Other       |
-|                                  | operating income*); leave empty  |
-|                                  | to use the income account of the |
-|                                  | product                          |
+|                                  | operating income*); empty: the   |
+|                                  | income account of the product    |
 +----------------------------------+----------------------------------+
-| **Non Deductible Expense (%)**   | Share of the expense (VAT        |
-| (``                              | included) that is not deductible |
-| expense_nondeductible_percent``) | for the profit tax               |
+
+**Expense (profit tax)**
+
++----------------------------------+----------------------------------+
+| Field                            | Description                      |
++==================================+==================================+
+| **Expense**                      | *Deductible*, or *Non Deductible |
+| (``expense_treatment``)          | Or Limited* (percent and/or      |
+|                                  | monthly cap)                     |
++----------------------------------+----------------------------------+
+| **Non Deductible Expense (%)**   | Share of the expense that is not |
+| (``                              | deductible                       |
+| expense_nondeductible_percent``) |                                  |
 +----------------------------------+----------------------------------+
 | **Deductible Monthly Cap**       | Maximum deductible amount per    |
-| (``monthly_cap``)                | month (e.g. car depreciation     |
-|                                  | ceiling). Leave empty for no     |
-|                                  | cap.                             |
+| (``monthly_cap``)                | month (e.g. car depreciation).   |
+|                                  | Empty: no cap.                   |
 +----------------------------------+----------------------------------+
+| **Non Deductible VAT For Profit  | The non deductible VAT booked as |
+| Tax**                            | an expense: *Like The Expense*   |
+| (``vat_expense_treatment``)      | (default), always *Deductible*,  |
+|                                  | or always *Non Deductible*       |
++----------------------------------+----------------------------------+
+
+**Booking**
+
++----------------------------------+----------------------------------+
+| Field                            | Description                      |
++==================================+==================================+
+| **Booking** (``booking_mode``)   | *Accounting Entry*: adjustment   |
+|                                  | entry (or self-invoice and       |
+|                                  | closing entry). *Profit Tax      |
+|                                  | Only*: nothing booked, the       |
+|                                  | amount is only reported.         |
++----------------------------------+----------------------------------+
+| **Adjustment Journal**           | Journal of the adjustment and    |
+| (``journal_id``)                 | closing entries                  |
++----------------------------------+----------------------------------+
+| **Move The Non Deductible        | Move the non deductible share of |
+| Expense**                        | the expense to its non           |
+| (``move_expense_account``)       | deductible account (account      |
+|                                  | mapping)                         |
++----------------------------------+----------------------------------+
+
+Typical setups:
+
++----------------+----------------+----------------+----------------+
+| Case           | VAT            | Expense        | Booking        |
++================+================+================+================+
+| Car with mixed | Non Deductible | 50%, VAT like  | Entry          |
+| use            | (50% tax)      | the expense    |                |
++----------------+----------------+----------------+----------------+
+| Protocol above | Non Deductible | 100%           | Entry          |
+| the limit      |                |                |                |
++----------------+----------------+----------------+----------------+
+| VAT not        | Non Deductible | Deductible     | Entry          |
+| deductible,    |                |                |                |
+| expense        |                |                |                |
+| deductible     |                |                |                |
++----------------+----------------+----------------+----------------+
+| Gifts above    | Self-Invoice   | 100%           | Entry          |
+| the threshold  |                |                |                |
++----------------+----------------+----------------+----------------+
+| Car            | Deductible     | Monthly cap    | Profit Tax     |
+| depreciation   |                |                | Only           |
+| above the cap  |                |                |                |
++----------------+----------------+----------------+----------------+
 
 Save the record. The situation is now available for selection on
 supported documents (vendor bills, stock moves, fixed assets — provided
