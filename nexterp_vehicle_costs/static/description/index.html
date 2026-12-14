@@ -20,7 +20,7 @@
         <h1 class="mb-2" style="font-weight: 700;">NextERP - Vehicle Cost Management</h1>
         <p class="lead text-muted mb-3">Manage vehicle costs, add categories for fuel and part, etc.</p>
         <div>
-          <span class="badge badge-pill text-white mr-2" style="background-color: #e11d48; padding: 6px 14px; font-size: 13px;">v 19.0.1.1.2</span>
+          <span class="badge badge-pill text-white mr-2" style="background-color: #e11d48; padding: 6px 14px; font-size: 13px;">v 19.0.2.0.0</span>
 <span class="badge badge-pill badge-light mr-2 border" style="padding: 6px 14px; font-size: 13px;">Managing vehicles and contracts</span><span class="badge badge-pill badge-light border" style="padding: 6px 14px; font-size: 13px;">AGPL-3</span>        </div>
       </div>
     </div>
@@ -63,8 +63,8 @@ original one; cancelling a bill removes the costs it created.</li>
 <li>Costs booked from stock follow their move and cannot be edited or
 deleted by hand.</li>
 <li><strong>Owner</strong> on the vehicle, carried to every service and contract cost.</li>
-<li>Romanian non-deductible VAT per vehicle: a percentage and a tax applied
-to the goods it consumes.</li>
+<li>Non-deductible situation per vehicle, taken by the goods it consumes:
+their non-deductible VAT and expense are booked on validation.</li>
 <li><strong>Costs Log</strong> report, in pivot and list, per vehicle, type and date.</li>
 <li>Fuel and parts service type categories, with a ready-made refuelling
 service type.</li>
@@ -142,7 +142,7 @@ service type.</li>
 <li><strong>Automatic cost booking from vendor bills</strong> — adding a <em>Vehicle Service Type</em> to a bill line posts the cost directly on the vehicle when the bill is confirmed.</li>
 <li><strong>Stock-to-vehicle cost booking</strong> — goods issued to a consumption location for a vehicle (<code>stock.move.vehicle_id</code>) become a fleet cost on transfer validation.</li>
 <li><strong>Immutable stock-sourced costs</strong> — costs booked from a validated stock move (<code>nexterp.fleet.cost.stock.mixin</code>) cannot be edited or deleted by hand; returns book a correcting negative cost automatically.</li>
-<li><strong>Romanian non-deductible VAT support</strong> — per-vehicle <code>not_deductible</code> flag, <code>l10n_ro_nondeductible_percent</code> selection and a linked <code>tax_non_deductible</code> applied to consumed goods.</li>
+<li><strong>Non-deductible situation per vehicle</strong> — the goods issued to a vehicle take its situation (<code>account_nondeductible</code>), so their non-deductible VAT and expense are booked when the transfer is validated.</li>
 <li><strong>Vehicle owner tracking</strong> — <code>owner_id</code> on <code>fleet.vehicle</code> propagates to every service and contract cost record.</li>
 <li><strong>Service type categories</strong> — <em>Combustibil</em> (fuel), <em>Parts</em>, <em>Service</em> and <em>Contract</em> categories on <code>fleet.service.type</code>, with a ready-made <em>Realimentare</em> refuelling type.</li>
 <li><strong>Costs Log report</strong> — pivot and list views at <em>Fleet → Reporting → Costs Log</em>, filterable by vehicle, service type and date.</li>
@@ -157,9 +157,9 @@ service type.</li>
 <ol>
 <li>Go to <strong>Fleet &gt; Fleet &gt; Fleet</strong> and open a vehicle.</li>
 <li>Set the <strong>Owner</strong> of the vehicle.</li>
-<li>If VAT on what the vehicle consumes is not fully deductible, tick
-<strong>Not Deductible</strong>, choose the <strong>Non Deductible Percent</strong> and the
-non-deductible tax to apply.</li>
+<li>If VAT on what the vehicle consumes is not fully deductible, choose its
+<strong>Non Deductible Situation</strong>, for example a car with mixed use. Leave
+it empty for a fully deductible vehicle.</li>
 <li>Save.</li>
 </ol>
 <h2>Service types</h2>
@@ -198,8 +198,8 @@ vehicles' consumption location.</li>
 <li>On the move, choose the <strong>Vehicle</strong> and, if needed, the <strong>Vehicle
 Service Type</strong>.</li>
 <li>Validate the transfer. The value of the goods is booked as a cost of the
-vehicle; for a non-deductible vehicle, its percentage and tax are
-applied.</li>
+vehicle; for a non-deductible vehicle, the goods take its situation
+and the non-deductible VAT and expense are booked with them.</li>
 <li>To correct it, return the goods: the return books a negative cost on the
 same vehicle.</li>
 </ol>
@@ -215,7 +215,21 @@ and list views to compare costs per vehicle and per category.</li>
 
     <div class="tab-pane fade" id="nx-panel-versions" role="tabpanel" aria-labelledby="nx-tab-versions">
       <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Versions</h2>
-      <h2>19.0.1.1.2</h2>
+      <h2>19.0.2.0.0</h2>
+<ul>
+<li>The non-deductible VAT of a vehicle is a non-deductible situation
+(<code>account_nondeductible</code>), replacing the non-deductible percent and tax
+of the old Romanian module. The goods issued to the vehicle take its
+situation when the vehicle is chosen, before the one of the transfer;
+a later change on the vehicle leaves the existing moves as they are.</li>
+<li>The module depends on <code>account_nondeductible_stock</code> instead of
+<code>l10n_ro_nondeductible_vat</code>.</li>
+<li>Migration: vehicles at 50% get the <em>Car with mixed use</em> situation, at
+100% the <em>Personal use</em> one (from <code>l10n_ro_nondeductible_vat</code> 19.0.2,
+else the situation with that non-deductible VAT percent). Vehicles left
+without one are logged.</li>
+</ul>
+<h2>19.0.1.1.2</h2>
 <ul>
 <li>Validating a transfer no longer needs fleet access rights: the check for
 an existing vehicle cost on the move is read as superuser.</li>

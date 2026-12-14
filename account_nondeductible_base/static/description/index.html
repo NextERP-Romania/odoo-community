@@ -20,7 +20,7 @@
         <h1 class="mb-2" style="font-weight: 700;">Account Non Deductible Base</h1>
         <p class="lead text-muted mb-3">Non deductible situations: tax and account mapping, non deductible VAT and expense percent, monthly cap</p>
         <div>
-          <span class="badge badge-pill text-white mr-2" style="background-color: #e11d48; padding: 6px 14px; font-size: 13px;">v 19.0.1.0.0</span>
+          <span class="badge badge-pill text-white mr-2" style="background-color: #e11d48; padding: 6px 14px; font-size: 13px;">v 19.0.1.1.0</span>
 <span class="badge badge-pill badge-light mr-2 border" style="padding: 6px 14px; font-size: 13px;">Accounting/Accounting</span><span class="badge badge-pill badge-light border" style="padding: 6px 14px; font-size: 13px;">LGPL-3</span>        </div>
       </div>
     </div>
@@ -218,33 +218,124 @@ return.</p>
 <td><strong>Fiscal Position</strong> (<code>fiscal_position_id</code>)</td>
 <td>The position created in step 2</td>
 </tr>
+</tbody>
+</table>
+<p>The form has three independent sections: what happens to the <strong>VAT</strong>, what is
+deductible for the <strong>profit tax</strong>, and what is <strong>booked</strong>. Each can be set
+without the others, e.g. VAT not deductible with a deductible expense.</p>
+<p><strong>VAT</strong></p>
+<table>
+<thead>
 <tr>
-<td><strong>Adjustment Journal</strong> (<code>journal_id</code>)</td>
-<td>Journal for the non-deductible adjustment entries. Leave empty to skip the adjustment entry.</td>
+<th>Field</th>
+<th>Description</th>
 </tr>
+</thead>
+<tbody>
 <tr>
-<td><strong>Adjust VAT</strong> (<code>adjust_vat</code>)</td>
-<td>Tick to swap regular taxes for non-deductible taxes in the adjustment entry</td>
-</tr>
-<tr>
-<td><strong>Issue A Self-Invoice</strong> (<code>self_invoice</code>)</td>
-<td>Tick instead of <em>Adjust VAT</em> for goods/services given away above the legal threshold</td>
+<td><strong>VAT</strong> (<code>vat_treatment</code>)</td>
+<td><em>Deductible</em>: the VAT is not changed. <em>Non Deductible</em>: the regular taxes are swapped for the non deductible taxes of the tax mapping. <em>Collected Through A Self-Invoice</em>: goods or services given away above the legal threshold.</td>
 </tr>
 <tr>
 <td><strong>Self-Invoice Journal</strong> (<code>self_invoice_journal_id</code>)</td>
-<td>Sales journal used for the self-invoice (only when <em>Issue A Self-Invoice</em> is ticked)</td>
+<td>Sales journal of the self-invoice</td>
 </tr>
 <tr>
 <td><strong>Self-Invoice Income Account</strong> (<code>self_invoice_account_id</code>)</td>
-<td>Income account reversed by the closing entry (e.g. <em>Other operating income</em>); leave empty to use the income account of the product</td>
+<td>Income account reversed by the closing entry (e.g. <em>Other operating income</em>); empty: the income account of the product</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Expense (profit tax)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Expense</strong> (<code>expense_treatment</code>)</td>
+<td><em>Deductible</em>, or <em>Non Deductible Or Limited</em> (percent and/or monthly cap)</td>
 </tr>
 <tr>
 <td><strong>Non Deductible Expense (%)</strong> (<code>expense_nondeductible_percent</code>)</td>
-<td>Share of the expense (VAT included) that is not deductible for the profit tax</td>
+<td>Share of the expense that is not deductible</td>
 </tr>
 <tr>
 <td><strong>Deductible Monthly Cap</strong> (<code>monthly_cap</code>)</td>
-<td>Maximum deductible amount per month (e.g. car depreciation ceiling). Leave empty for no cap.</td>
+<td>Maximum deductible amount per month (e.g. car depreciation). Empty: no cap.</td>
+</tr>
+<tr>
+<td><strong>Non Deductible VAT For Profit Tax</strong> (<code>vat_expense_treatment</code>)</td>
+<td>The non deductible VAT booked as an expense: <em>Like The Expense</em> (default), always <em>Deductible</em>, or always <em>Non Deductible</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Booking</strong></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Booking</strong> (<code>booking_mode</code>)</td>
+<td><em>Accounting Entry</em>: adjustment entry (or self-invoice and closing entry). <em>Profit Tax Only</em>: nothing booked, the amount is only reported.</td>
+</tr>
+<tr>
+<td><strong>Adjustment Journal</strong> (<code>journal_id</code>)</td>
+<td>Journal of the adjustment and closing entries</td>
+</tr>
+<tr>
+<td><strong>Move The Non Deductible Expense</strong> (<code>move_expense_account</code>)</td>
+<td>Move the non deductible share of the expense to its non deductible account (account mapping)</td>
+</tr>
+</tbody>
+</table>
+<p>Typical setups:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>VAT</th>
+<th>Expense</th>
+<th>Booking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Car with mixed use</td>
+<td>Non Deductible (50% tax)</td>
+<td>50%, VAT like the expense</td>
+<td>Entry</td>
+</tr>
+<tr>
+<td>Protocol above the limit</td>
+<td>Non Deductible</td>
+<td>100%</td>
+<td>Entry</td>
+</tr>
+<tr>
+<td>VAT not deductible, expense deductible</td>
+<td>Non Deductible</td>
+<td>Deductible</td>
+<td>Entry</td>
+</tr>
+<tr>
+<td>Gifts above the threshold</td>
+<td>Self-Invoice</td>
+<td>100%</td>
+<td>Entry</td>
+</tr>
+<tr>
+<td>Car depreciation above the cap</td>
+<td>Deductible</td>
+<td>Monthly cap</td>
+<td>Profit Tax Only</td>
 </tr>
 </tbody>
 </table>

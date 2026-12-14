@@ -1,0 +1,22 @@
+scenarios:
+  - name: action_action_retail_markup_rule
+    description: "Action: Minimum Markup Rules (auto-discovered)"
+    steps:
+      - goto: /odoo/action-l10n_ro_stock_account_retail_markup_rule.action_retail_markup_rule
+      - wait: .o_form_view, .o_list_view, .o_kanban_view, .o_pivot_view, .o_graph_view
+      - sleep: 600
+      - screenshot:
+          filename: action_action_retail_markup_rule.png
+  - name: action_action_retail_zone
+    description: "Action: Retail Zones (auto-discovered)"
+    steps:
+      - goto: /odoo/action-l10n_ro_stock_account_retail_markup_rule.action_retail_zone
+      - wait: .o_form_view, .o_list_view, .o_kanban_view, .o_pivot_view, .o_graph_view
+      - sleep: 600
+      - screenshot:
+          filename: action_action_retail_zone.png
+setup:
+  viewport:
+    width: 1440
+    height: 900
+  pause_ms_default: 500
