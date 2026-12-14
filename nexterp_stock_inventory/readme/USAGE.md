@@ -8,3 +8,7 @@
    is set to *Done*.
 6. Review all counted lines in **Inventory > Reporting > Inventory Stock Line
    Adjustments History**.
+7. Use **Print > Inventory List** on the document for the inventory list to
+   sign: book and counted quantities, values and differences per location,
+   with room for the inventory committee and the storekeeper. On a draft the
+   inventory value is an estimate (counted quantity x unit price).

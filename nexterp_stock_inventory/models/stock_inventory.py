@@ -128,6 +128,14 @@ class StockInventory(models.Model):
         extra_lines._apply_extra_surplus()
         inventory.state = "done"
 
+    def _report_inventory_value(self, line):
+        """Inventory value printed on the inventory list: the booked one once
+        validated, an estimate (counted quantity x unit price) before."""
+        self.ensure_one()
+        if self.state == "done":
+            return line.inventory_value
+        return line.currency_id.round(line.inventory_quantity * line.standard_price)
+
     def action_generate_inventory_lines(self, quants=False):
         """
         Generate inventory lines based on the current stock quants.

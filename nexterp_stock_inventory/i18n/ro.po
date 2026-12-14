@@ -22,6 +22,31 @@ msgid "%(qty)s x %(price)s (price on the inventory)"
 msgstr "%(qty)s x %(price)s (prețul din inventar)"
 
 #. module: nexterp_stock_inventory
+#: model:ir.actions.report,print_report_name:nexterp_stock_inventory.action_report_stock_inventory_list
+msgid "'Inventory List - %s' % (object.name)"
+msgstr "'Lista de inventariere - %s' % (object.name)"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "<span> - Date: </span>"
+msgstr "<span> - Data: </span>"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "<strong>Inventory committee</strong>"
+msgstr "<strong>Comisia de inventariere</strong>"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "<strong>Location: </strong>"
+msgstr "<strong>Gestiune: </strong>"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "<strong>Storekeeper</strong>"
+msgstr "<strong>Gestionar</strong>"
+
+#. module: nexterp_stock_inventory
 #: model:ir.model.fields,help:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__is_extra
 msgid ""
 "A further surplus of a product already counted on the document, at its own "
@@ -58,15 +83,30 @@ msgid "Accounting Date"
 msgstr "Dată contabilă"
 
 #. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Book"
+msgstr "Scriptic"
+
+#. module: nexterp_stock_inventory
 #: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.inventory_stock_form_view
 msgid "Clear Inventory Lines"
 msgstr "Șterge liniile de inventar"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Code"
+msgstr "Cod"
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__company_id
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__company_id
 msgid "Company"
 msgstr "Companie"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Counted"
+msgstr "Faptic"
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__inventory_quantity
@@ -133,6 +173,14 @@ msgid "Draft"
 msgstr "Ciornă"
 
 #. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid ""
+"Draft: the inventory value is estimated as counted quantity x unit price."
+msgstr ""
+"Ciornă: valoarea de inventar este estimată ca cantitate faptică x preț "
+"unitar."
+
+#. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__is_extra
 msgid "Extra Surplus"
 msgstr "Plus suplimentar"
@@ -154,6 +202,7 @@ msgstr "ID"
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__inventory_id
 #: model:ir.ui.menu,name:nexterp_stock_inventory.menu_inventory_report_root
 #: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.inventory_stock_line_search_view
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
 msgid "Inventory"
 msgstr "Inventar"
 
@@ -176,6 +225,12 @@ msgstr "Linii inventar"
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__inventory_lines_generated
 msgid "Inventory Lines Generated"
 msgstr "Linii inventar generate"
+
+#. module: nexterp_stock_inventory
+#: model:ir.actions.report,name:nexterp_stock_inventory.action_report_stock_inventory_list
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Inventory List"
+msgstr "Listă de inventariere"
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_stock_move__nexterp_inventory_price
@@ -228,14 +283,29 @@ msgid "Location"
 msgstr "Locație"
 
 #. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Lot"
+msgstr "Lot"
+
+#. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__name
 msgid "Name"
 msgstr "Nume"
 
 #. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Name and signature:"
+msgstr "Nume și semnătură:"
+
+#. module: nexterp_stock_inventory
 #: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.inventory_stock_form_view
 msgid "New value"
 msgstr "Valoare nouă"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "No."
+msgstr "Nr. crt."
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__quantity
@@ -255,6 +325,7 @@ msgstr "Preț"
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__product_ids
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__product_id
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
 msgid "Product"
 msgstr "Produs"
 
@@ -279,9 +350,24 @@ msgid "Quant"
 msgstr "Poziție de stoc"
 
 #. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Quantity"
+msgstr "Cantitate"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Quantity difference"
+msgstr "Diferențe cantitative"
+
+#. module: nexterp_stock_inventory
 #: model:ir.model,name:nexterp_stock_inventory.model_stock_quant
 msgid "Quants"
 msgstr "Poziții de stoc"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Shortage"
+msgstr "Minus"
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory__state
@@ -305,6 +391,11 @@ msgstr "Linie inventar stoc"
 #: model:ir.model,name:nexterp_stock_inventory.model_stock_move
 msgid "Stock Move"
 msgstr "Mișcare stoc"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Surplus"
+msgstr "Plus"
 
 #. module: nexterp_stock_inventory
 #. odoo-python
@@ -333,6 +424,21 @@ msgstr ""
 "nouă."
 
 #. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "There are no inventory lines."
+msgstr "Nu există linii de inventar."
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Total"
+msgstr "Total"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Unit price"
+msgstr "Preț unitar"
+
+#. module: nexterp_stock_inventory
 #: model:ir.model.fields,help:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__standard_price
 msgid ""
 "Unit price a surplus comes in at; by default the cost of the product. A "
@@ -352,6 +458,7 @@ msgstr ""
 
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__product_uom_id
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
 msgid "UoM"
 msgstr "UM"
 
@@ -363,5 +470,11 @@ msgstr "Validare inventar"
 #. module: nexterp_stock_inventory
 #: model:ir.model.fields,field_description:nexterp_stock_inventory.field_l10n_ro_stock_inventory_line__value
 #: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.inventory_stock_form_view
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
 msgid "Value"
 msgstr "Valoare"
+
+#. module: nexterp_stock_inventory
+#: model_terms:ir.ui.view,arch_db:nexterp_stock_inventory.report_stock_inventory_list_document
+msgid "Value difference"
+msgstr "Diferențe valorice"

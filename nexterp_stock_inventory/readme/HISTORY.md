@@ -1,3 +1,9 @@
+## 19.0.1.3.0 (2026-12-14)
+
+- Inventory List report printed from the stocktaking document: book and
+  counted quantities, values and differences per location, with signatures
+  for the inventory committee and the storekeeper.
+
 ## 19.0.1.2.0 (2026-12-04)
 
 - A surplus comes in at the price written on its line (by default the cost of
