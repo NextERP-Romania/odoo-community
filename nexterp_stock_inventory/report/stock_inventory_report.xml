@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="action_report_stock_inventory_list" model="ir.actions.report">
+        <field name="name">Inventory List</field>
+        <field name="model">l10n.ro.stock.inventory</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >nexterp_stock_inventory.report_stock_inventory_list</field>
+        <field
+            name="report_file"
+        >nexterp_stock_inventory.report_stock_inventory_list</field>
+        <field name="print_report_name">'Inventory List - %s' % (object.name)</field>
+        <field name="paperformat_id" ref="base.paperformat_euro" />
+        <field name="binding_model_id" ref="model_l10n_ro_stock_inventory" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_stock_inventory_list_document">
+        <t t-call="web.external_layout">
+            <div class="page" style="font-size: 9px;">
+                <h4 class="text-center">Inventory List</h4>
+                <p
+                    t-if="o.state == 'draft'"
+                    class="text-center fst-italic mb-1"
+                >Draft: the inventory value is estimated as counted quantity x unit price.</p>
+                <p class="text-center mb-2">
+                    <span t-field="o.name" />
+                    <span> - Date: </span>
+                    <span t-field="o.accounting_date" />
+                </p>
+                <t
+                    t-set="locations"
+                    t-value="o.inventory_line_ids.location_id.sorted('complete_name')"
+                />
+                <t t-foreach="locations" t-as="location">
+                    <t
+                        t-set="lines"
+                        t-value="o.inventory_line_ids.filtered(lambda l: l.location_id == location).sorted(lambda l: (l.product_id.default_code or '', l.product_id.name or ''))"
+                    />
+                    <p class="mt-3 mb-1">
+                        <strong>Location: </strong>
+                        <span t-out="location.complete_name" />
+                    </p>
+                    <table class="table table-sm table-bordered o_inventory_list">
+                        <thead>
+                            <tr>
+                                <th
+                                    rowspan="2"
+                                    class="text-center align-middle"
+                                >No.</th>
+                                <th rowspan="2" class="align-middle">Code</th>
+                                <th rowspan="2" class="align-middle">Product</th>
+                                <th rowspan="2" class="align-middle">Lot</th>
+                                <th
+                                    rowspan="2"
+                                    class="text-center align-middle"
+                                >UoM</th>
+                                <th colspan="2" class="text-center">Quantity</th>
+                                <th
+                                    colspan="2"
+                                    class="text-center"
+                                >Quantity difference</th>
+                                <th
+                                    rowspan="2"
+                                    class="text-end align-middle"
+                                >Unit price</th>
+                                <th colspan="2" class="text-center">Value</th>
+                                <th
+                                    colspan="2"
+                                    class="text-center"
+                                >Value difference</th>
+                            </tr>
+                            <tr>
+                                <th class="text-end">Book</th>
+                                <th class="text-end">Counted</th>
+                                <th class="text-end">Surplus</th>
+                                <th class="text-end">Shortage</th>
+                                <th class="text-end">Book</th>
+                                <th class="text-end">Inventory</th>
+                                <th class="text-end">Surplus</th>
+                                <th class="text-end">Shortage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="lines" t-as="line">
+                                <t
+                                    t-set="inv_value"
+                                    t-value="o._report_inventory_value(line)"
+                                />
+                                <t
+                                    t-set="diff_value"
+                                    t-value="inv_value - line.value"
+                                />
+                                <td class="text-center">
+                                    <span t-out="line_index + 1" />
+                                </td>
+                                <td>
+                                    <span t-out="line.product_id.default_code or ''" />
+                                </td>
+                                <td>
+                                    <span t-out="line.product_id.name" />
+                                </td>
+                                <td>
+                                    <span t-out="line.product_lot_id.name or ''" />
+                                </td>
+                                <td class="text-center">
+                                    <span t-out="line.product_uom_id.name" />
+                                </td>
+                                <td class="text-end">
+                                    <span t-field="line.quantity" />
+                                </td>
+                                <td class="text-end">
+                                    <span t-field="line.inventory_quantity" />
+                                </td>
+                                <td class="text-end">
+                                    <t t-if="line.inventory_diff_quantity &gt; 0">
+                                        <span t-field="line.inventory_diff_quantity" />
+                                    </t>
+                                </td>
+                                <td class="text-end">
+                                    <t t-if="line.inventory_diff_quantity &lt; 0">
+                                        <span
+                                            t-out="-line.inventory_diff_quantity"
+                                            t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"
+                                        />
+                                    </t>
+                                </td>
+                                <td class="text-end">
+                                    <span t-field="line.standard_price" />
+                                </td>
+                                <td class="text-end">
+                                    <span t-field="line.value" />
+                                </td>
+                                <td class="text-end">
+                                    <span
+                                        t-out="inv_value"
+                                        t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"
+                                    />
+                                </td>
+                                <td class="text-end">
+                                    <t
+                                        t-if="line.currency_id.compare_amounts(diff_value, 0) &gt; 0"
+                                    >
+                                        <span
+                                            t-out="diff_value"
+                                            t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"
+                                        />
+                                    </t>
+                                </td>
+                                <td class="text-end">
+                                    <t
+                                        t-if="line.currency_id.compare_amounts(diff_value, 0) &lt; 0"
+                                    >
+                                        <span
+                                            t-out="-diff_value"
+                                            t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"
+                                        />
+                                    </t>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <t
+                                t-set="currency"
+                                t-value="lines[:1].currency_id or o.company_id.currency_id"
+                            />
+                            <t
+                                t-set="inv_values"
+                                t-value="[o._report_inventory_value(l) for l in lines]"
+                            />
+                            <t
+                                t-set="diff_values"
+                                t-value="[v - l.value for v, l in zip(inv_values, lines)]"
+                            />
+                            <tr class="fw-bold">
+                                <td colspan="10" class="text-end">Total</td>
+                                <td class="text-end">
+                                    <span
+                                        t-out="sum(lines.mapped('value'))"
+                                        t-options="{'widget': 'monetary', 'display_currency': currency}"
+                                    />
+                                </td>
+                                <td class="text-end">
+                                    <span
+                                        t-out="sum(inv_values)"
+                                        t-options="{'widget': 'monetary', 'display_currency': currency}"
+                                    />
+                                </td>
+                                <td class="text-end">
+                                    <span
+                                        t-out="sum(v for v in diff_values if v &gt; 0)"
+                                        t-options="{'widget': 'monetary', 'display_currency': currency}"
+                                    />
+                                </td>
+                                <td class="text-end">
+                                    <span
+                                        t-out="-sum(v for v in diff_values if v &lt; 0)"
+                                        t-options="{'widget': 'monetary', 'display_currency': currency}"
+                                    />
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </t>
+                <p
+                    t-if="not o.inventory_line_ids"
+                    class="text-center"
+                >There are no inventory lines.</p>
+                <div class="row mt-5" style="page-break-inside: avoid;">
+                    <div class="col-6">
+                        <strong>Inventory committee</strong>
+                        <p class="mt-2">Name and signature:</p>
+                        <p>1. ............................................</p>
+                        <p>2. ............................................</p>
+                        <p>3. ............................................</p>
+                    </div>
+                    <div class="col-6">
+                        <strong>Storekeeper</strong>
+                        <p class="mt-2">Name and signature:</p>
+                        <p>............................................</p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_stock_inventory_list">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t
+                    t-call="nexterp_stock_inventory.report_stock_inventory_list_document"
+                    t-lang="o.company_id.partner_id.lang"
+                />
+            </t>
+        </t>
+    </template>
+</odoo>
