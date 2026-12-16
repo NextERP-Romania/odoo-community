@@ -433,10 +433,15 @@ account. Only expense accounts can be mapped.</li>
 </ul>
 </li>
 <li>Go to <em>Invoicing / Accounting &gt; Configuration &gt; Non Deductible
-Situations</em> and create the situation: the fiscal position, the
-adjustment journal, the non deductible percent of the expense, the
-monthly cap if any, and either <em>Adjust VAT</em> or <em>Issue A
-Self-Invoice</em>.</li>
+Situations</em> and create the situation on three independent settings:
+the <strong>VAT</strong> (deductible, non deductible through the tax mapping, or
+collected through a self-invoice), the <strong>expense</strong> for the profit tax
+(deductible, or a non deductible percent and/or a monthly cap; the
+non deductible VAT booked as an expense follows the expense unless
+set otherwise) and the <strong>booking</strong> (an accounting entry or the profit
+tax report only, and whether the expense is moved to its non
+deductible account). For example, VAT not deductible with a
+deductible expense is a direct setting.</li>
 </ol>
 <p>Choose the situation on the document: a vendor bill line, a transfer or
 a stock move, a counted quantity, an asset profile or an asset. A
@@ -448,8 +453,8 @@ reversed in a closed period) when it is reset or cancelled.</p>
 </div>
 <div class="section" id="adjustment-entry">
 <h2><a class="toc-backref" href="#toc-entry-3">Adjustment entry</a></h2>
-<p>Situation <em>Car with mixed use</em>: <em>Adjust VAT</em>, non deductible expense
-50%, fiscal position mapping the 21% VAT to a 21% VAT 50% non
+<p>Situation <em>Car with mixed use</em>: VAT <em>Non Deductible</em>, non deductible
+expense 50%, fiscal position mapping the 21% VAT to a 21% VAT 50% non
 deductible, and the fuel expense account to the non deductible fuel
 expense account.</p>
 <p>A bill of 1,000 + 210 VAT is booked as usual. Its adjustment entry swaps
@@ -507,18 +512,18 @@ reported with its non deductible tax. In the end 105 of VAT stays
 deducted, 105 is an expense, and 500 of the expense is non deductible.
 The non deductible amount for the profit tax is 500 + 50% of 105 =
 552.50.</p>
-<p>With a 100% non deductible tax the whole 210 goes to the expense.
-Without <em>Adjust VAT</em> only the expense is moved. With storno accounting
-the lines reversing amounts of the document are negative amounts on the
-same side.</p>
+<p>With a 100% non deductible tax the whole 210 goes to the expense. With a
+<em>Deductible</em> VAT only the expense is moved. With storno accounting the
+lines reversing amounts of the document are negative amounts on the same
+side.</p>
 </div>
 <div class="section" id="self-invoice">
 <h2><a class="toc-backref" href="#toc-entry-4">Self-invoice</a></h2>
-<p>Situation <em>Goods given free of charge above the threshold</em>: <em>Issue A
-Self-Invoice</em>, a sale journal and an income account (e.g. other
-operating income), fiscal position mapping the 21% purchase VAT to the
-21% collected VAT, and the expense account of the goods to the non
-deductible VAT expense account.</p>
+<p>Situation <em>Goods given free of charge above the threshold</em>: VAT
+<em>Collected Through A Self-Invoice</em>, a sale journal and an income account
+(e.g. other operating income), fiscal position mapping the 21% purchase
+VAT to the 21% collected VAT, and the expense account of the goods to
+the non deductible VAT expense account.</p>
 <p>Goods worth 1,000 given away are booked out of the stock as usual. The
 VAT is collected through a self-invoice issued to the company:</p>
 <table border="1" class="docutils">

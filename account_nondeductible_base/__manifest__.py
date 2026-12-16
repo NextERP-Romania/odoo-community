@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html).
 {
     "name": "Account Non Deductible Base",
-    "version": "20.0.1.0.1",
+    "version": "20.0.1.1.0",
     "category": "Accounting/Accounting",
     "license": "LGPL-3",
     "images": ["static/description/apps_icon.png"],
