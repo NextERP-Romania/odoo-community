@@ -151,7 +151,7 @@ class StockInventory(models.Model):
             quant.inventory_diff_quantity = quant.inventory_quantity - quant.quantity
             line.write(
                 {
-                    "value": quant.value,
+                    "value": quant._nexterp_book_value(),
                     "quantity": quant.quantity,
                     "inventory_diff_quantity": line.inventory_quantity - quant.quantity,
                 }
@@ -165,7 +165,7 @@ class StockInventory(models.Model):
         quants._apply_inventory()
         quants.inventory_quantity_set = False
         for line in lines:
-            line.inventory_value = line.quant_id.value
+            line.inventory_value = line.quant_id._nexterp_book_value()
             line.inventory_diff_value = line.inventory_value - line.value
         extra_lines._apply_extra_surplus()
         inventory.state = "done"
@@ -242,6 +242,14 @@ class StockInventory(models.Model):
             "nexterp_stock_inventory.action_report_stock_inventory"
         ).report_action(self)
 
+    def _report_inventory_value(self, line):
+        """Inventory value printed on the inventory list: the booked one once
+        validated, an estimate (counted quantity x unit price) before."""
+        self.ensure_one()
+        if self.state == "done":
+            return line.inventory_value
+        return line.currency_id.round(line.inventory_quantity * line.standard_price)
+
     def action_generate_inventory_lines(self, quants=False):
         """
         Generate inventory lines based on the current stock quants.
@@ -301,7 +309,7 @@ class StockInventory(models.Model):
         for line in inventory.inventory_line_ids:
             line.write(
                 {
-                    "value": line.quant_id.value,
+                    "value": line.quant_id._nexterp_book_value(),
                     "quantity": line.quant_id.quantity,
                     "inventory_diff_quantity": line.inventory_quantity
                     - line.quant_id.quantity,
@@ -322,7 +330,7 @@ class StockInventory(models.Model):
                     "product_id": quant.product_id.id,
                     "product_lot_id": quant.lot_id.id,
                     "quant_id": quant.id,
-                    "value": quant.value,
+                    "value": quant._nexterp_book_value(),
                     "inventory_quantity": quant.inventory_quantity,
                     "inventory_diff_quantity": quant.inventory_diff_quantity,
                     "quantity": quant.quantity,

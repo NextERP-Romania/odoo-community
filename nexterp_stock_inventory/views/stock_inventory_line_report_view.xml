@@ -104,10 +104,18 @@
 
     <!-- Menu item -->
     <menuitem
+        id="menu_inventory_report_root"
+        name="Inventory"
+        parent="stock.menu_warehouse_report"
+        groups="stock.group_stock_manager"
+        sequence="20"
+    />
+    <menuitem
         id="menu_action_stock_inventory_line_history_tree"
         name="Inventory Stock Line Adjustments History"
-        parent="stock.menu_warehouse_report"
+        parent="menu_inventory_report_root"
         action="action_open_stock_inventory_line_history"
         groups="stock.group_stock_manager"
+        sequence="10"
     />
 </odoo>
