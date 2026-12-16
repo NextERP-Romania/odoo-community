@@ -1,3 +1,12 @@
+## 20.0.1.4.0 (2026-12-16)
+
+- Inventory List report printed from the stocktaking document: book and
+  counted quantities, values and differences per location, with signatures
+  for the inventory committee and the storekeeper.
+- An inventory user (without manager rights) can apply a count.
+- The inventory reports are grouped under an Inventory section of the
+  Reporting menu.
+
 ## 20.0.1.3.0 (2026-12-05)
 
 - A surplus comes in at the price written on its line (by default the cost of
