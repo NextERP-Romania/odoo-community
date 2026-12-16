@@ -69,10 +69,15 @@ Configuration
       account. Only expense accounts can be mapped.
 
 3. Go to *Invoicing / Accounting > Configuration > Non Deductible
-   Situations* and create the situation: the fiscal position, the
-   adjustment journal, the non deductible percent of the expense, the
-   monthly cap if any, and either *Adjust VAT* or *Issue A
-   Self-Invoice*.
+   Situations* and create the situation on three independent settings:
+   the **VAT** (deductible, non deductible through the tax mapping, or
+   collected through a self-invoice), the **expense** for the profit tax
+   (deductible, or a non deductible percent and/or a monthly cap; the
+   non deductible VAT booked as an expense follows the expense unless
+   set otherwise) and the **booking** (an accounting entry or the profit
+   tax report only, and whether the expense is moved to its non
+   deductible account). For example, VAT not deductible with a
+   deductible expense is a direct setting.
 
 Choose the situation on the document: a vendor bill line, a transfer or
 a stock move, a counted quantity, an asset profile or an asset. A
@@ -86,8 +91,8 @@ reversed in a closed period) when it is reset or cancelled.
 Adjustment entry
 ----------------
 
-Situation *Car with mixed use*: *Adjust VAT*, non deductible expense
-50%, fiscal position mapping the 21% VAT to a 21% VAT 50% non
+Situation *Car with mixed use*: VAT *Non Deductible*, non deductible
+expense 50%, fiscal position mapping the 21% VAT to a 21% VAT 50% non
 deductible, and the fuel expense account to the non deductible fuel
 expense account.
 
@@ -112,19 +117,19 @@ deducted, 105 is an expense, and 500 of the expense is non deductible.
 The non deductible amount for the profit tax is 500 + 50% of 105 =
 552.50.
 
-With a 100% non deductible tax the whole 210 goes to the expense.
-Without *Adjust VAT* only the expense is moved. With storno accounting
-the lines reversing amounts of the document are negative amounts on the
-same side.
+With a 100% non deductible tax the whole 210 goes to the expense. With a
+*Deductible* VAT only the expense is moved. With storno accounting the
+lines reversing amounts of the document are negative amounts on the same
+side.
 
 Self-invoice
 ------------
 
-Situation *Goods given free of charge above the threshold*: *Issue A
-Self-Invoice*, a sale journal and an income account (e.g. other
-operating income), fiscal position mapping the 21% purchase VAT to the
-21% collected VAT, and the expense account of the goods to the non
-deductible VAT expense account.
+Situation *Goods given free of charge above the threshold*: VAT
+*Collected Through A Self-Invoice*, a sale journal and an income account
+(e.g. other operating income), fiscal position mapping the 21% purchase
+VAT to the 21% collected VAT, and the expense account of the goods to
+the non deductible VAT expense account.
 
 Goods worth 1,000 given away are booked out of the stock as usual. The
 VAT is collected through a self-invoice issued to the company:
