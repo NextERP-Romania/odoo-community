@@ -95,6 +95,14 @@ cancelled. Issue a credit note with **Credit Note** and send it to ANAF.
 Changelog
 =========
 
+20.0.1.4.1 (2026-12-16)
+-----------------------
+
+-  The ANAF status check runs per invoice, so one failing invoice no
+   longer stops the others.
+-  An SPV download error without the expected key no longer raises a
+   KeyError; the error message is shown instead.
+
 20.0.1.4.0 (2026-12-05)
 -----------------------
 
