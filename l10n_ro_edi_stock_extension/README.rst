@@ -132,6 +132,13 @@ transfer, for one notification covering all the transfers of the batch.
 Changelog
 =========
 
+20.0.1.8.1 (2026-12-16)
+-----------------------
+
+-  The transport documents and previous notifications of a transfer are
+   shown only to stock users: a salesman can open the delivery of his
+   order again.
+
 20.0.1.8.0 (2026-12-07)
 -----------------------
 
