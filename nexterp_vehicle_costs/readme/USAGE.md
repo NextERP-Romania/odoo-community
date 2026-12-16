@@ -15,8 +15,8 @@
 2. On the move, choose the **Vehicle** and, if needed, the **Vehicle
    Service Type**.
 3. Validate the transfer. The value of the goods is booked as a cost of the
-   vehicle; for a non-deductible vehicle, its percentage and tax are
-   applied.
+   vehicle; for a non-deductible vehicle, the goods take its situation
+   and the non-deductible VAT and expense are booked with them.
 4. To correct it, return the goods: the return books a negative cost on the
    same vehicle.
 
