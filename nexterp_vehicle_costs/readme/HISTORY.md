@@ -1,3 +1,15 @@
+## 20.0.2.0.0 (2026-12-16)
+
+- The non-deductible VAT of a vehicle is a non-deductible situation
+  (`account_nondeductible`), replacing the non-deductible percent and tax
+  of the old Romanian module. The goods issued to the vehicle take its
+  situation when the vehicle is chosen, before the one of the transfer;
+  a later change on the vehicle leaves the existing moves as they are.
+- The module depends on `account_nondeductible_stock` instead of
+  `l10n_ro_nondeductible_vat`.
+- Validating a transfer no longer needs fleet access rights: the check for
+  an existing vehicle cost on the move is read as superuser.
+
 ## 20.0.1.1.2
 
 - Apps listing: English description, configuration and usage, new icon and cover.

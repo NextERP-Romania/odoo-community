@@ -26,8 +26,8 @@ bills and from the stock issued to the vehicles.
 -  Costs booked from stock follow their move and cannot be edited or
    deleted by hand.
 -  **Owner** on the vehicle, carried to every service and contract cost.
--  Romanian non-deductible VAT per vehicle: a percentage and a tax
-   applied to the goods it consumes.
+-  Non-deductible situation per vehicle, taken by the goods it consumes:
+   their non-deductible VAT and expense are booked on validation.
 -  **Costs Log** report, in pivot and list, per vehicle, type and date.
 -  Fuel and parts service type categories, with a ready-made refuelling
    service type.
@@ -46,9 +46,9 @@ Vehicles
 
 1. Go to **Fleet > Fleet > Fleet** and open a vehicle.
 2. Set the **Owner** of the vehicle.
-3. If VAT on what the vehicle consumes is not fully deductible, tick
-   **Not Deductible**, choose the **Non Deductible Percent** and the
-   non-deductible tax to apply.
+3. If VAT on what the vehicle consumes is not fully deductible, choose
+   its **Non Deductible Situation**, for example a car with mixed use.
+   Leave it empty for a fully deductible vehicle.
 4. Save.
 
 Service types
@@ -91,8 +91,9 @@ Costs from stock
 2. On the move, choose the **Vehicle** and, if needed, the **Vehicle
    Service Type**.
 3. Validate the transfer. The value of the goods is booked as a cost of
-   the vehicle; for a non-deductible vehicle, its percentage and tax are
-   applied.
+   the vehicle; for a non-deductible vehicle, the goods take its
+   situation and the non-deductible VAT and expense are booked with
+   them.
 4. To correct it, return the goods: the return books a negative cost on
    the same vehicle.
 
@@ -105,6 +106,20 @@ Reporting
 
 Changelog
 =========
+
+20.0.2.0.0 (2026-12-16)
+-----------------------
+
+-  The non-deductible VAT of a vehicle is a non-deductible situation
+   (``account_nondeductible``), replacing the non-deductible percent and
+   tax of the old Romanian module. The goods issued to the vehicle take
+   its situation when the vehicle is chosen, before the one of the
+   transfer; a later change on the vehicle leaves the existing moves as
+   they are.
+-  The module depends on ``account_nondeductible_stock`` instead of
+   ``l10n_ro_nondeductible_vat``.
+-  Validating a transfer no longer needs fleet access rights: the check
+   for an existing vehicle cost on the move is read as superuser.
 
 20.0.1.1.2
 ----------
