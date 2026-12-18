@@ -86,9 +86,21 @@ Usage
    document is set to *Done*.
 6. Review all counted lines in **Inventory > Reporting > Inventory Stock
    Line Adjustments History**.
+7. Use **Print > Inventory List** on the document for the inventory list
+   to sign: book and counted quantities, values and differences per
+   location, with room for the inventory committee and the storekeeper.
+   On a draft the inventory value is an estimate (counted quantity x
+   unit price).
 
 Changelog
 =========
+
+19.0.1.3.0 (2026-12-14)
+-----------------------
+
+-  Inventory List report printed from the stocktaking document: book and
+   counted quantities, values and differences per location, with
+   signatures for the inventory committee and the storekeeper.
 
 19.0.1.2.0 (2026-12-04)
 -----------------------

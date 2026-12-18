@@ -62,3 +62,34 @@ class AccountEdiXmlUBLRO(models.AbstractModel):
             if number and number.strip()
         }
         return res
+
+    # ------------------------------------------------------------------
+    # Payment means
+    # ------------------------------------------------------------------
+
+    def _ubl_add_payment_means_nodes_all_invoices(self, vals):
+        super()._ubl_add_payment_means_nodes_all_invoices(vals)
+        invoice = vals["invoice"]
+        if (
+            invoice.move_type != "out_invoice"
+            or "l10n_ro_print_report" not in self.env["res.partner.bank"]._fields
+        ):
+            return
+        banks = invoice.company_id.partner_id.bank_ids.filtered("l10n_ro_print_report")
+        if not banks:
+            return
+        # Invoice bank account first, then the other company accounts
+        # marked to be printed on the report.
+        banks = invoice.partner_bank_id | banks
+        payment_id = invoice.payment_reference or invoice.name
+        get_account_node = (
+            self._ubl_get_payment_means_payee_financial_account_node_from_partner_bank
+        )
+        vals["document_node"]["cac:PaymentMeans"] = [
+            {
+                "cbc:PaymentMeansCode": {"_text": 42},
+                "cbc:PaymentID": {"_text": payment_id},
+                "cac:PayeeFinancialAccount": get_account_node(vals, bank),
+            }
+            for bank in banks
+        ]
