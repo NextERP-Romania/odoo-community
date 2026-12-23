@@ -1,3 +1,8 @@
+## 19.0.1.8.6
+
+- **Send eTransport** and **Check eTransport** show only once the transfer has an
+  operation type.
+
 ## 19.0.1.8.5
 
 - The transport documents and previous notifications of a transfer are shown
