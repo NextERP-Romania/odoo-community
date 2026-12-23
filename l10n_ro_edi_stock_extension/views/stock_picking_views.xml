@@ -8,6 +8,15 @@
             ref="l10n_ro_edi_stock.l10n_ro_edi_stock_view_picking_form"
         />
         <field name="arch" type="xml">
+            <!-- No operation type, no eTransport to send or check yet -->
+            <xpath
+                expr="//button[@name='action_l10n_ro_edi_stock_send_etransport'][1]"
+                position="attributes"
+            >
+                <attribute
+                    name="invisible"
+                >not l10n_ro_edi_stock_enable_send or not l10n_ro_edi_stock_operation_type</attribute>
+            </xpath>
             <!-- New buttons for DEL/CON/MVH (visible while ANAF holds a validated UIT and no action is pending) -->
             <xpath
                 expr="//button[@name='action_l10n_ro_edi_stock_send_etransport'][1]"
@@ -17,7 +26,7 @@
                     name="action_l10n_ro_edi_stock_check"
                     string="Check eTransport"
                     type="object"
-                    invisible="not l10n_ro_edi_stock_enable_send"
+                    invisible="not l10n_ro_edi_stock_enable_send or not l10n_ro_edi_stock_operation_type"
                 />
                 <field name="l10n_ro_edi_stock_enable_uit_action" invisible="1" />
                 <button
