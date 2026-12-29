@@ -14,6 +14,11 @@ class ResConfigSettings(models.TransientModel):
         string="Residence",
     )
 
+    l10n_ro_edi_bills_from = fields.Date(
+        related="company_id.l10n_ro_edi_bills_from",
+        readonly=False,
+    )
+
     l10n_ro_edi_error_notify_users = fields.Many2many(
         related="company_id.l10n_ro_edi_error_notify_users",
         readonly=False,
