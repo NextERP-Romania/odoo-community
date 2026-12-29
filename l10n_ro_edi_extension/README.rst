@@ -80,6 +80,9 @@ Configuration
    -  **Period of residence for the e-Invoice after which it is
       automatically sent**: the number of days an invoice waits before
       it is sent automatically (5 by default);
+   -  **Import received bills issued from**: bills received in the SPV
+      with an earlier invoice date are not imported, for instance the
+      ones already in the opening balances;
    -  **EDI Error Notification Users**: the users notified when a
       sending fails.
 
@@ -124,6 +127,14 @@ cancelled. Issue a credit note with **Credit Note** and send it to ANAF.
 
 Changelog
 =========
+
+19.0.1.5.0
+----------
+
+-  A bill received in the SPV is imported once: two synchronizations of
+   a company no longer run at the same time, a message is not imported
+   twice from one answer nor again once imported, and bills issued
+   before the new "Import received bills issued from" date are left out.
 
 19.0.1.3.2
 ----------

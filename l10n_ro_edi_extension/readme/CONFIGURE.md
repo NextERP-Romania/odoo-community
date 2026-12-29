@@ -5,6 +5,9 @@
    - **Period of residence for the e-Invoice after which it is
      automatically sent**: the number of days an invoice waits before it
      is sent automatically (5 by default);
+   - **Import received bills issued from**: bills received in the SPV with
+     an earlier invoice date are not imported, for instance the ones
+     already in the opening balances;
    - **EDI Error Notification Users**: the users notified when a sending
      fails.
 3. In developer mode, **Settings > Technical > Automation > Scheduled

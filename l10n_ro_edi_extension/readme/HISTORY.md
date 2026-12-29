@@ -1,3 +1,10 @@
+## 19.0.1.5.0
+
+- A bill received in the SPV is imported once: two synchronizations of a
+  company no longer run at the same time, a message is not imported twice
+  from one answer nor again once imported, and bills issued before the new
+  "Import received bills issued from" date are left out.
+
 ## 19.0.1.3.2
 
 - Apps listing: English description, configuration and usage, new icon and cover.

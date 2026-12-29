@@ -23,6 +23,9 @@ from .utils import (
 _logger = logging.getLogger(__name__)
 
 HOLDING_DAYS = 3  # Arbitrary
+# first key of the advisory lock taken while a company synchronizes with the
+# SPV ("roef"); the second key is the company
+SPV_SYNC_LOCK = 0x726F6566
 
 
 class AccountMove(models.Model):
@@ -55,8 +58,30 @@ class AccountMove(models.Model):
         return super().button_cancel()
 
     @api.model
+    def _l10n_ro_edi_lock_synchronization(self):
+        """Take the company's SPV synchronization for this transaction.
+
+        A synchronization downloads every message before it writes anything
+        and commits only at the end, so a second one started meanwhile (the
+        button clicked again, or the cron) cannot see the bills of the first
+        and imports them a second time."""
+        self.env.cr.execute(
+            "SELECT pg_try_advisory_xact_lock(%s, %s)",
+            (SPV_SYNC_LOCK, self.env.company.id),
+        )
+        if not self.env.cr.fetchone()[0]:
+            raise UserError(
+                self.env._(
+                    "A synchronization with the SPV is already running for"
+                    " %(company)s. Try again when it is over.",
+                    company=self.env.company.display_name,
+                )
+            )
+
+    @api.model
     def _l10n_ro_edi_fetch_invoices(self):
         """Synchronize bills/invoices from SPV"""
+        self._l10n_ro_edi_lock_synchronization()
         nb_days = self.env.company.l10n_ro_download_einvoices_days or 1
         _logger.info(
             "Starting synchronization of sent invoices with SPV for the last %s days",
@@ -175,9 +200,44 @@ class AccountMove(models.Model):
         )
         similar_bills = self.env["account.move"].search(domain)
 
-        indexed_similar_bills = similar_bills.filtered("l10n_ro_edi_index").mapped(
-            "l10n_ro_edi_index"
+        indexed_similar_bills = set(
+            similar_bills.filtered("l10n_ro_edi_index").mapped("l10n_ro_edi_index")
         )
+        # a bill comes in once: whatever became of the one already imported
+        # with this index (posted, cancelled, its SPV state changed), and even
+        # when that bill was deleted on purpose -- its SPV document stays
+        indexed_similar_bills |= set(
+            self.env["account.move"]
+            .with_context(active_test=False)
+            .search(
+                [
+                    ("company_id", "=", self.env.company.id),
+                    ("move_type", "in", self.get_purchase_types()),
+                    (
+                        "l10n_ro_edi_index",
+                        "in",
+                        [m["id_solicitare"] for m in received_bills_messages],
+                    ),
+                ]
+            )
+            .mapped("l10n_ro_edi_index")
+        )
+        downloaded_keys = set(
+            self.env["l10n_ro_edi.document"]
+            .sudo()
+            .search(
+                [
+                    (
+                        "key_download",
+                        "in",
+                        [m["id"] for m in received_bills_messages],
+                    ),
+                    ("state", "=", "invoice_validated"),
+                ]
+            )
+            .mapped("key_download")
+        )
+        bills_from = self.env.company.l10n_ro_edi_bills_from
         non_indexed_similar_bills_dict = {
             (bill.commercial_partner_id.vat, bill.amount_total, bill.invoice_date): bill
             for bill in similar_bills
@@ -188,10 +248,21 @@ class AccountMove(models.Model):
             if "error" in message["answer"]:
                 continue
 
-            if message["id_solicitare"] in indexed_similar_bills:
+            if (
+                message["id_solicitare"] in indexed_similar_bills
+                or message["id"] in downloaded_keys
+            ):
                 # A bill with the same SPV index was already imported, skip it
                 # as we don't want it twice.
                 continue
+            invoice_date = message["answer"]["invoice"]["date"]
+            if bills_from and invoice_date and invoice_date < bills_from:
+                # issued before the bills are kept in Odoo: in the opening
+                # balances already
+                continue
+            # the same message twice in one answer comes in once
+            indexed_similar_bills.add(message["id_solicitare"])
+            downloaded_keys.add(message["id"])
 
             # Create new bills if they don't already exist, else update their content
             bill = non_indexed_similar_bills_dict.get(

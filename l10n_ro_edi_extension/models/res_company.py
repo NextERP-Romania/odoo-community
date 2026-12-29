@@ -14,6 +14,12 @@ class ResCompany(models.Model):
     l10n_ro_download_einvoices_days = fields.Integer(
         string="Maximum number of days to download e-invoices.", default=60
     )
+    l10n_ro_edi_bills_from = fields.Date(
+        string="Import Received Bills From",
+        help="Bills received in the SPV with an invoice date before this one "
+        "are not imported, for instance the ones already in the opening "
+        "balances. Leave empty to import all of them.",
+    )
     l10n_ro_edi_error_notify_users = fields.Many2many(
         "res.users",
         relation="res_company_res_users_edi_notify_rel",
