@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="generator" content="nexterp-gen-addon-index-html" />
+<title>NextERP - Analytic Distribution Models by Warehouse</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+</head>
+<body>
+
+<div class="container py-4" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+
+  <div class="card mb-4 border-0" style="border-left: 6px solid #e11d48; padding: 24px;">
+    <div class="row align-items-center">
+      <div class="col-md-2 text-center mb-3 mb-md-0">
+        <img src="icon.png" alt="NextERP - Analytic Distribution Models by Warehouse icon" class="img-fluid rounded" style="max-width: 128px; padding: 4px;" />
+      </div>
+      <div class="col-md-10">
+        <h1 class="mb-2" style="font-weight: 700;">NextERP - Analytic Distribution Models by Warehouse</h1>
+        <p class="lead text-muted mb-3">Match analytic distribution models by warehouse.</p>
+        <div>
+          <span class="badge badge-pill text-white mr-2" style="background-color: #e11d48; padding: 6px 14px; font-size: 13px;">v 19.0.1.0.0</span>
+<span class="badge badge-pill badge-light mr-2 border" style="padding: 6px 14px; font-size: 13px;">Accounting/Analytic</span><span class="badge badge-pill badge-light border" style="padding: 6px 14px; font-size: 13px;">OPL-1</span>        </div>
+      </div>
+    </div>
+  </div>
+
+  <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" role="tablist">
+    <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link active" id="nx-tab-overview" data-bs-toggle="pill" data-bs-target="#nx-panel-overview" href="#nx-panel-overview" role="tab" aria-controls="nx-panel-overview" aria-selected="true" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Overview</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-features" data-bs-toggle="pill" data-bs-target="#nx-panel-features" href="#nx-panel-features" role="tab" aria-controls="nx-panel-features" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Features</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-configure" data-bs-toggle="pill" data-bs-target="#nx-panel-configure" href="#nx-panel-configure" role="tab" aria-controls="nx-panel-configure" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Configuration</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-usage" data-bs-toggle="pill" data-bs-target="#nx-panel-usage" href="#nx-panel-usage" role="tab" aria-controls="nx-panel-usage" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">How it works</a>
+    </li>
+    <li class="nav-item mx-1 mb-2" role="presentation">
+      <a class="nav-link" id="nx-tab-versions" data-bs-toggle="pill" data-bs-target="#nx-panel-versions" href="#nx-panel-versions" role="tab" aria-controls="nx-panel-versions" aria-selected="false" style="font-weight: 600; padding: 10px 22px; border: 1px solid #e2e8f0; border-radius: 999px;">Versions</a>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+
+    <div class="tab-pane fade show active" id="nx-panel-overview" role="tabpanel" aria-labelledby="nx-tab-overview">
+      <h2 class="mb-3 pl-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Overview</h2>
+      <div>
+        <p>Analytic distribution models fill in the analytic distribution of journal
+items automatically, based on the account, partner, product and so on. This
+module adds the <strong>Warehouse</strong> as one more criterion, so the inventory
+valuation entries of each warehouse can carry the analytic account of that
+warehouse.</p>
+<ul>
+<li>A <strong>Warehouse</strong> field on every analytic distribution model, in the form and
+as a column in the list.</li>
+<li>A model with a warehouse applies only to the inventory valuation entries of
+goods leaving that warehouse, or entering it from outside (receipts,
+customer returns).</li>
+<li>All warehouses book their valuation entries in the same stock journal: the
+warehouse is read from the stock operation behind each entry.</li>
+<li>Models without a warehouse keep applying everywhere, as before.</li>
+<li>Useful to follow the cost of goods sold, inventory losses and consumption
+per store, depot or production site.</li>
+</ul>
+
+      </div>
+      <hr class="my-4" />
+      <div class="row align-items-center text-white rounded p-4 mx-0 mb-4" style="background-color: #0f172a;">
+        <div class="col-md-3 text-center mb-3 mb-md-0">
+          <div class="bg-white rounded p-2 d-inline-block">
+            <img src="nexterp_logo.png" alt="NextERP Romania" class="img-fluid" style="max-width: 140px;" />
+          </div>
+        </div>
+        <div class="col-md-9">
+          <h3 class="text-white mb-2" style="font-weight: 700;">Built &amp; supported by NextERP Romania</h3>
+          <p class="mb-0" style="color: #cbd5e1;">Romanian Odoo specialists, here for the long run — from implementation to localization and day-to-day production support.</p>
+        </div>
+      </div>
+      <div class="row text-center mb-4">
+  <div class="col-md-4 mb-3">
+    <div class="border rounded p-4 h-100" style="background-color: #ffffff;">
+      <div style="font-size: 2.4rem; font-weight: 800; color: #e11d48; line-height: 1;">10+</div>
+      <div class="text-muted mt-2" style="font-size: 0.9rem;">Years of Odoo experience per team member</div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="border rounded p-4 h-100" style="background-color: #ffffff;">
+      <div style="font-size: 2.4rem; font-weight: 800; color: #e11d48; line-height: 1;">80%+</div>
+      <div class="text-muted mt-2" style="font-size: 0.9rem;">of Romanian Localization maintained on Odoo Apps</div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-3">
+    <div class="border rounded p-4 h-100" style="background-color: #ffffff;">
+      <div style="font-size: 2.4rem; font-weight: 800; color: #e11d48; line-height: 1;">19.0</div>
+      <div class="text-muted mt-2" style="font-size: 0.9rem;">Tracking every Odoo major release</div>
+    </div>
+  </div>
+</div>
+<h3 class="text-center mb-3" style="font-weight: 700;">What we do</h3>
+<div class="row mb-4">
+  <div class="col-md-4 mb-3">
+    <a href="https://www.nexterp.ro/ro/solutions" target="_blank" rel="noopener" class="card h-100 border text-decoration-none" style="color: #0f172a;">
+      <div class="card-body p-4">
+        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded text-white" style="width: 48px; height: 48px; font-size: 1.6rem; background-color: #e11d48;">⚙️</div>
+        <h4 class="card-title" style="font-weight: 700; font-size: 1.1rem;">Odoo Solutions</h4>
+        <p class="card-text text-muted mb-0" style="font-size: 0.92rem;">From quick-start rollouts to multi-company deployments and custom modules built for your processes.</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4 mb-3">
+    <a href="https://www.nexterp.ro/ro/localizare-romania" target="_blank" rel="noopener" class="card h-100 border text-decoration-none" style="color: #0f172a;">
+      <div class="card-body p-4">
+        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded text-white" style="width: 48px; height: 48px; font-size: 1.6rem; background-color: #e11d48;">🇷🇴</div>
+        <h4 class="card-title" style="font-weight: 700; font-size: 1.1rem;">Romanian Localization</h4>
+        <p class="card-text text-muted mb-0" style="font-size: 0.92rem;">SAF-T (D406), e-Factura, e-Transport, D300 / D390 / D394, ANAF integration, full chart of accounts and fiscal positions.</p>
+      </div>
+    </a>
+  </div>
+  <div class="col-md-4 mb-3">
+    <a href="https://www.nexterp.ro/ro/our-services" target="_blank" rel="noopener" class="card h-100 border text-decoration-none" style="color: #0f172a;">
+      <div class="card-body p-4">
+        <div class="mb-3 d-inline-flex align-items-center justify-content-center rounded text-white" style="width: 48px; height: 48px; font-size: 1.6rem; background-color: #e11d48;">🛟</div>
+        <h4 class="card-title" style="font-weight: 700; font-size: 1.1rem;">Our Services</h4>
+        <p class="card-text text-muted mb-0" style="font-size: 0.92rem;">Implementation, customization, migration, integration, support and consultancy — Romanian-speaking, SLA-backed.</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+    </div>
+
+    <div class="tab-pane fade" id="nx-panel-features" role="tabpanel" aria-labelledby="nx-tab-features">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Features</h2>
+      <ul>
+<li><strong>Warehouse as a matching criterion</strong> — pin any analytic distribution model to a warehouse so it applies only to the inventory valuation entries of that warehouse.</li>
+<li><strong>One stock journal, many warehouses</strong> — the warehouse is read from the stock operation behind each entry, so no journal per warehouse is needed.</li>
+<li><strong>Backward-compatible</strong> — models without a warehouse continue to apply to every entry, exactly as before.</li>
+<li><strong>Manual changes kept</strong> — an analytic distribution edited on an entry that is posted again is not overwritten.</li>
+<li><strong>Works with the account prefix</strong> — combine the warehouse with <em>6;7</em> to keep the analytic account on expenses and income only.</li>
+<li><strong>Minimal footprint</strong> — one new field on the analytic distribution models; no new menus or reports.</li>
+</ul>
+
+    </div>
+
+    <div class="tab-pane fade" id="nx-panel-configure" role="tabpanel" aria-labelledby="nx-tab-configure">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Configuration</h2>
+      <ol>
+<li>Make sure analytic accounting is enabled: <strong>Invoicing &gt; Configuration &gt;
+Settings</strong>, section <strong>Analytics</strong>, option <strong>Analytic Accounting</strong>.</li>
+<li>Go to <strong>Invoicing &gt; Configuration &gt; Analytic Distribution Models</strong>.</li>
+<li>Create a model per warehouse: choose the <strong>Warehouse</strong>, the analytic
+distribution and, to keep it on the expense and income accounts only, an
+<strong>Accounts Prefix</strong> such as <em>6;7</em>.</li>
+<li>Save.</li>
+</ol>
+<p>Leave <strong>Warehouse</strong> empty on the models that should keep applying to every
+entry. The <strong>Warehouse</strong> column of the list can be used to group or filter the
+models.</p>
+
+    </div>
+
+    <div class="tab-pane fade" id="nx-panel-usage" role="tabpanel" aria-labelledby="nx-tab-usage">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">How it works</h2>
+      <ol>
+<li>Validate a stock operation that books an inventory valuation entry, for
+example a delivery, a point of sale order or an inventory adjustment.</li>
+<li>Open the entry from the stock journal: the lines matching the model of the
+warehouse the goods left carry its analytic distribution.</li>
+<li>The same operation in another warehouse picks up the model of that
+warehouse, or none.</li>
+</ol>
+<p>An analytic distribution changed by hand on an entry that is reset to draft
+and posted again is kept.</p>
+<p>Example: a <em>Store A</em> model pinned to the first warehouse with the prefix <em>6</em>
+and a <em>Store B</em> model pinned to the second. The cost of goods sold from each
+warehouse lands on its own store, while the stock lines stay without analytic.</p>
+
+    </div>
+
+
+    <div class="tab-pane fade" id="nx-panel-versions" role="tabpanel" aria-labelledby="nx-tab-versions">
+      <h2 class="mb-3" style="border-left: 4px solid #e11d48; font-weight: 700; padding-left: 16px;">Versions</h2>
+      <h2>19.0.1.0.0 (2027-01-01)</h2>
+<ul>
+<li>First release: analytic distribution models matched by warehouse on
+inventory valuation entries.</li>
+</ul>
+
+    </div>
+
+  </div>
+
+
+  <div class="rounded p-4 text-white" style="background-color: #0f172a;">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h4 class="text-white mb-1" style="font-weight: 700;">NextERP Romania</h4>
+        <p class="mb-0" style="color: #cbd5e1;">Odoo implementation, customization, Romanian localization and long-term support since 2018.</p>
+      </div>
+      <div class="col-md-4 text-md-right mt-3 mt-md-0">
+        <a href="https://www.nexterp.ro" target="_blank" rel="noopener" class="d-inline-block mb-2" style="color: #fda4af;">nexterp.ro</a><br />
+        <a href="https://apps.odoo.com/apps/browse?author=NextERP+Romania" target="_blank" rel="noopener" style="color: #fda4af;">All apps</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
