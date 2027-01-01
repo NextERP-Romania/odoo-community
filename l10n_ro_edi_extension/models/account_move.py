@@ -1,4 +1,3 @@
-import base64
 import logging
 from datetime import timedelta
 
@@ -233,7 +232,7 @@ class AccountMove(models.Model):
                     "key_certificate": message["answer"]["signature"][
                         "key_certificate"
                     ],
-                    "attachment": base64.b64encode(
+                    "attachment": BinaryBytes(
                         message["answer"]["signature"]["attachment_raw"]
                     ),
                 }
@@ -338,7 +337,7 @@ class AccountMove(models.Model):
             {
                 "invoice_id": self.id,
                 "state": "invoice_sent",
-                "attachment": base64.b64encode(xml_data),
+                "attachment": BinaryBytes(xml_data),
             }
         )
         if result["key_loading"]:
